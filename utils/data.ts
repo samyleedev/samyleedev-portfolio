@@ -53,10 +53,9 @@ export const navLinks = [
   { id: "projects", label: "Projets" },
 ];
 
-// un lien à null n'est pas affiché (LinkedIn : URL à fournir)
-export const socials: { github: string; linkedin: string | null } = {
+export const socials = {
   github: "https://github.com/samyleedev",
-  linkedin: null,
+  linkedin: "https://www.linkedin.com/in/samyleedev/",
 };
 
 export const location = "Ciboure · Pays basque";
