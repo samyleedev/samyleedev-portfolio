@@ -8,8 +8,18 @@ export default {
   ],
   theme: {
     extend: {
+      // couleurs de la maquette (variables --fg, --muted, --line, --cell, --acc) et bleu du CV
+      colors: {
+        ink: "#0e0f13",
+        acc: "#9db8f2",
+        brand: "#2b4ea2",
+        muted: "#ffffffa8",
+        line: "#ffffff1a",
+        cell: "#ffffff08",
+      },
       fontFamily: {
-        burtons: "burtons",
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        hand: ["var(--font-hand)", "cursive"],
       },
       keyframes: {
         marquee: {

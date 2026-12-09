@@ -1,44 +1,31 @@
 import Head from "next/head";
 import { useState } from "react";
-import { BsFillMoonStarsFill, BsSunFill } from "react-icons/bs";
 import { projects, technologies } from "../utils/data";
 import ContactForm from "../components/ContactForm";
 
 export default function Home() {
-  const [darkMode, setDarkMode] = useState(true);
   const [isBurgerMenuExpanded, setIsBurgerMenuExpanded] = useState(false);
 
   const toggleMenu = () => {
     setIsBurgerMenuExpanded(!isBurgerMenuExpanded);
   };
   return (
-    <div className={darkMode ? "dark" : ""}>
+    <div className="dark">
       <Head>
-        <title>SamyLeeDev Portfolio</title>
+        <title>SamyLeeDev · Développeur fullstack</title>
         <meta
           name="description"
-          content="Développeur web fullstack basé à Nantes, je participe à la construction de l'application/site web de vos rêves, de sa conception à son déploiement."
+          content="Je conçois des applications solides, du besoin au déploiement. L'IA accélère mon travail, le génie logiciel le rend fiable."
         />
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <main className="bg-slate-100 dark:bg-slate-800  scroll-smooth">
         <nav className="px-5 lg:px-10 py-3 flex flex-wrap justify-between items-center sticky top-0 z-50 bg-slate-100 dark:bg-slate-800/90 backdrop-blur-lg ">
-          <h1 className="text-slate-800 dark:text-slate-50 font-bold text-xl font-burtons cursor-pointer">
+          <h1 className="text-slate-800 dark:text-slate-50 font-bold text-xl cursor-pointer">
             <a href="#home">_SamyLeeDev</a>
           </h1>
           <div className="flex items-center">
-            {darkMode ? (
-              <BsSunFill
-                className="cursor-pointer text-yellow-400 text-2xl mr-2"
-                onClick={() => setDarkMode(!darkMode)}
-              />
-            ) : (
-              <BsFillMoonStarsFill
-                className="cursor-pointer text-teal-600 text-2xl mr-2"
-                onClick={() => setDarkMode(!darkMode)}
-              />
-            )}
 
             <button
               data-collapse-toggle="navbar-default"
@@ -107,7 +94,7 @@ export default function Home() {
         >
           <div className="z-10">
             <div className="p-3 text-left mt-9">
-              <p className="text-5xl md:text-6xl lg:text-7xl text-slate-800 dark:text-slate-50 tracking-widest font-burtons">
+              <p className="text-5xl md:text-6xl lg:text-7xl text-slate-800 dark:text-slate-50 tracking-widest">
                 Enchanté,
                 <br /> Samy-Lee,
                 <br />{" "}
@@ -116,7 +103,7 @@ export default function Home() {
                 </span>
                 .
               </p>
-              <p className="text-4xl md:text-5xl lg:text-6xl text-slate-800 dark:text-slate-50 font-burtons mt-5">
+              <p className="text-4xl md:text-5xl lg:text-6xl text-slate-800 dark:text-slate-50 mt-5">
                 On commence quand ? 🙃 🚀
               </p>
             </div>
@@ -126,11 +113,7 @@ export default function Home() {
           </div>
           <div className="basis-full shrink flex justify-center items-start hidden lg:block">
             <img
-              src={
-                darkMode
-                  ? "../undraw_feeling_proud_qne1_yellow.svg"
-                  : "../undraw_feeling_proud_qne1_teal.svg"
-              }
+              src="../undraw_feeling_proud_qne1_yellow.svg"
               alt="logo accueil"
             />
           </div>
@@ -140,7 +123,7 @@ export default function Home() {
           className="px-5 lg:px-10 pt-10 pb-10 h-auto  flex flex-col"
         >
           <div className="flex items-center">
-            <h2 className="text-teal-600 dark:text-yellow-400 text-5xl font-burtons text-bold mb-5">
+            <h2 className="text-teal-600 dark:text-yellow-400 text-5xl text-bold mb-5">
               Qui suis-je ?
             </h2>
 
@@ -184,7 +167,7 @@ export default function Home() {
               <div className="flex flex-col p-3 justify-center flex-1 pt-10">
                 <div className="flex-1 space-y-3">
                   <div className="flex flex-row justify-center items-center">
-                    <p className="w-28 text-slate-800 dark:text-slate-50 font-burtons bold mr-2">
+                    <p className="w-28 text-slate-800 dark:text-slate-50 bold mr-2">
                       Curieux
                     </p>
                     <div className="relative w-full h-9 rounded-full bg-gray-300 overflow-hidden shadow-md shadow-slate-800 border-gray-300 border">
@@ -192,7 +175,7 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="flex flex-row justify-center items-center">
-                    <p className="w-28 text-slate-800 dark:text-slate-50 font-burtons bold mr-2">
+                    <p className="w-28 text-slate-800 dark:text-slate-50 bold mr-2">
                       Sympathique
                     </p>
                     <div className="relative w-full h-9 rounded-full bg-gray-300 overflow-hidden shadow-md shadow-slate-800 border-gray-300 border">
@@ -201,7 +184,7 @@ export default function Home() {
                   </div>
 
                   <div className="flex flex-row justify-center items-center">
-                    <p className="w-28 text-slate-800 dark:text-slate-50 font-burtons bold mr-2">
+                    <p className="w-28 text-slate-800 dark:text-slate-50 bold mr-2">
                       Coopératif
                     </p>
                     <div className="relative w-full h-9 rounded-full bg-gray-300 overflow-hidden shadow-md shadow-slate-800 border-gray-300 border">
@@ -210,7 +193,7 @@ export default function Home() {
                   </div>
 
                   <div className="flex flex-row justify-center items-center">
-                    <p className="w-28 text-slate-800 dark:text-slate-50 font-burtons bold mr-2">
+                    <p className="w-28 text-slate-800 dark:text-slate-50 bold mr-2">
                       Adaptable
                     </p>
                     <div className="relative w-full h-9 rounded-full bg-gray-300 overflow-hidden shadow-md shadow-slate-800 border-gray-300 border">
@@ -219,7 +202,7 @@ export default function Home() {
                   </div>
 
                   <div className="flex flex-row justify-center items-center">
-                    <p className="w-28 text-slate-800 dark:text-slate-50 font-burtons bold mr-2">
+                    <p className="w-28 text-slate-800 dark:text-slate-50 bold mr-2">
                       Anglophone
                     </p>
                     <div className="relative w-full h-9 rounded-full bg-gray-300 overflow-hidden shadow-md shadow-slate-800 border-gray-300 border">
@@ -259,7 +242,7 @@ export default function Home() {
           id="project"
           className="px-5 lg:px-10 pt-10 pb-10 h-auto overflow-hidden  dark:bg-slate-700"
         >
-          <h2 className="text-teal-600 dark:text-yellow-400 text-5xl font-burtons mb-5">
+          <h2 className="text-teal-600 dark:text-yellow-400 text-5xl mb-5">
             Mes projets
           </h2>
 
@@ -339,7 +322,7 @@ export default function Home() {
           id="contact"
           className="px-5 lg:px-10 pt-10 pb-10  flex flex-col mt-5 bg-slate-200 dark:bg-slate-800"
         >
-          <h2 className="text-teal-600 dark:text-yellow-400 text-5xl font-burtons text-bold mb-5">
+          <h2 className="text-teal-600 dark:text-yellow-400 text-5xl text-bold mb-5">
             Contactez-moi !
           </h2>
           <p className="text-slate-800 dark:text-slate-50 text-xl mb-5">
@@ -351,7 +334,7 @@ export default function Home() {
           <div className="flex-1 relative"></div>
         </section>
         <footer
-          className="text-sm px-5 lg:px-10 pt-5 pb-5 h-auto overflow-hidden  dark:bg-slate-700 flex justify-center items-center font-burtons text-slate-800 dark:text-slate-50
+          className="text-sm px-5 lg:px-10 pt-5 pb-5 h-auto overflow-hidden  dark:bg-slate-700 flex justify-center items-center text-slate-800 dark:text-slate-50
         "
         >
           <p className="text-center">
