@@ -1,4 +1,3 @@
-import React from "react";
 import { MdEmojiPeople, MdEmail, MdSubject, MdMessage } from "react-icons/md";
 import { SiMinutemailer } from "react-icons/si";
 import { useForm } from "react-hook-form";
@@ -26,16 +25,16 @@ const ContactForm = () => {
     resolver: yupResolver(formSchema),
   });
 
-  const onSubmit = (data) => {
+  const onSubmit = (data: Yup.InferType<typeof formSchema>) => {
     reset();
     emailjs
       .send(
-        process.env.NEXT_PUBLIC_SERVICE_ID,
-        process.env.NEXT_PUBLIC_TEMPLATE_ID,
+        process.env.NEXT_PUBLIC_SERVICE_ID as string,
+        process.env.NEXT_PUBLIC_TEMPLATE_ID as string,
         data,
         process.env.NEXT_PUBLIC_USER_ID
       )
-      .then((result) => {
+      .then(() => {
         reset();
         Swal.fire({
           title: "Message envoyé !",
@@ -44,7 +43,7 @@ const ContactForm = () => {
           confirmButtonText: "Ok",
         });
       })
-      .catch((error) => {
+      .catch(() => {
         Swal.fire({
           title: "Oups, une erreur est survenue !",
           text: "Le message n'a pas été correctement envoyé, réessayez, ou envoyez moi directement un email à l'adresse suivante : samy.levy.dev@gmail.com",

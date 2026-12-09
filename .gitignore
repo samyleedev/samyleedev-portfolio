@@ -40,3 +40,7 @@ docs/design/
 
 # fichier régénéré par `next dev` pour les assistants IA
 AGENTS.md
+
+# généré par Next.js
+next-env.d.ts
+*.tsbuildinfo
