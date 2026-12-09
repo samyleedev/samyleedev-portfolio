@@ -361,7 +361,7 @@
 /* ===== Sections ===== */
 @layer components {
   .section {
-    max-width: 760px;
+    max-width: 1040px;
     margin-inline: auto;
     padding: 110px 32px;
   }

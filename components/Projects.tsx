@@ -14,7 +14,7 @@ export default function Projects() {
             <Image
               src={image}
               alt={`Aperçu de ${title}`}
-              sizes="(max-width: 760px) 100vw, 400px"
+              sizes="(max-width: 760px) 100vw, 520px"
               className={`w-full object-cover object-top max-[760px]:h-[180px] ${wide ? "h-full min-h-[180px]" : "h-[130px]"}`}
             />
             <div className="px-[18px] py-4">
