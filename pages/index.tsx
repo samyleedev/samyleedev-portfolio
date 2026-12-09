@@ -7,6 +7,7 @@ import Hero from "../components/Hero";
 import KeywordBand from "../components/KeywordBand";
 import Nav from "../components/Nav";
 import Projects from "../components/Projects";
+import Scene from "../components/Scene";
 import Skills from "../components/Skills";
 import { useReveal } from "../hooks/useReveal";
 
@@ -24,6 +25,7 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
+      <Scene />
       <main>
         <Nav />
         <Hero />

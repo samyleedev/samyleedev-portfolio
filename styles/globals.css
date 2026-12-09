@@ -553,6 +553,13 @@
     display: none;
   }
 
+  /* lueur bleue qui monte du bas de l'écran, derrière le décor */
+  .scene-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, #0d1a3d 58%, theme("colors.brand") 84%, #7fa0e8 100%);
+  }
+
   /* photo détourée en cercle doux, fondue dans le fond */
   .portrait {
     display: block;
