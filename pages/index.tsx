@@ -2,6 +2,7 @@ import Head from "next/head";
 import { projects, technologies } from "../utils/data";
 import About from "../components/About";
 import ContactForm from "../components/ContactForm";
+import Conviction from "../components/Conviction";
 import Hero from "../components/Hero";
 import Nav from "../components/Nav";
 import { useReveal } from "../hooks/useReveal";
@@ -24,6 +25,7 @@ export default function Home() {
         <Nav />
         <Hero />
         <About />
+        <Conviction />
         <div className="hidden md:flex lg:flex  flex-row w-screen h-40 bg-slate-200 overflow-hidden">
           {technologies.map(({ title, logo }) => (
             <div

@@ -397,6 +397,24 @@
     }
   }
 
+  .kicker {
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: theme("colors.acc");
+  }
+
+  /* carte vitrée : piliers, compétences, projets */
+  .card {
+    border: 1px solid theme("colors.line");
+    border-radius: 16px;
+    background: theme("colors.cell");
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
   /* photo détourée en cercle doux, fondue dans le fond */
   .portrait {
     display: block;

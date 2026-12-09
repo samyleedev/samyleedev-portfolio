@@ -143,3 +143,22 @@ export const facets = [
   { title: "Tous les étages", text: "interface, API, données, infrastructure" },
   { title: "Tous les terrains", text: "produits, outils internes, automatisation, intégration d'IA" },
 ];
+
+export const pillars = [
+  {
+    title: "Concevoir",
+    text: "Architecture, modélisation des données, découpage en modules. Penser le système avant d'écrire la première ligne.",
+  },
+  {
+    title: "Vérifier",
+    text: "Tests, typage strict, revue de code. Chaque ligne générée est relue comme si je l'avais écrite moi-même.",
+  },
+  {
+    title: "Maîtriser les fondamentaux",
+    text: "Algorithmique, bases de données, réseaux, systèmes. Les bases qui permettent de juger une solution, pas seulement de l'obtenir.",
+  },
+  {
+    title: "Partir du besoin",
+    text: "Comprendre ce que l'utilisateur attend avant de choisir une solution. La technique est un moyen, pas une fin.",
+  },
+];
