@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { projects, technologies } from "../utils/data";
 import ContactForm from "../components/ContactForm";
+import Hero from "../components/Hero";
 import Nav from "../components/Nav";
 
 export default function Home() {
@@ -15,38 +16,9 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <main className="bg-slate-100 dark:bg-slate-800  scroll-smooth">
+      <main>
         <Nav />
-        <section
-          className="px-5 lg:px-10 h-[100vh] lg:flex-row  pt-10 pb-10 flex flex-col scroll-mt-20 "
-          id="home"
-        >
-          <div className="z-10">
-            <div className="p-3 text-left mt-9">
-              <p className="text-5xl md:text-6xl lg:text-7xl text-slate-800 dark:text-slate-50 tracking-widest">
-                Enchanté,
-                <br /> Samy-Lee,
-                <br />{" "}
-                <span className="text-teal-600 dark:text-yellow-500">
-                  développeur fullstack
-                </span>
-                .
-              </p>
-              <p className="text-4xl md:text-5xl lg:text-6xl text-slate-800 dark:text-slate-50 mt-5">
-                On commence quand ? 🙃 🚀
-              </p>
-            </div>
-            <button className="animate-bounce transition ease-in-out hover:-translate-y-2  duration-300 ml-2 p-5 cursor-pointer bg-gradient-to-r from-rose-600 to-red-500 rounded-xl text-lg font-bold text-slate-50 mt-5 lg:p-7 lg:text-2xl shadow-slate-800 shadow-md">
-              <a href="#contact">Contactez-moi !</a>
-            </button>
-          </div>
-          <div className="basis-full shrink flex justify-center items-start hidden lg:block">
-            <img
-              src="../undraw_feeling_proud_qne1_yellow.svg"
-              alt="logo accueil"
-            />
-          </div>
-        </section>
+        <Hero />
         <section
           id="whoami"
           className="px-5 lg:px-10 pt-10 pb-10 h-auto  flex flex-col"

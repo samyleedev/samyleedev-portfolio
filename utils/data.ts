@@ -130,3 +130,10 @@ export const socials: { github: string; linkedin: string | null } = {
 };
 
 export const location = "Ciboure · Pays basque";
+
+// postes affichés par la machine à écrire de l'accueil ; holdMs : temps d'affichage
+export const roles = [
+  { title: "fullstack.", holdMs: 4800, main: true },
+  { title: "front-end.", holdMs: 1600, main: false },
+  { title: "back-end.", holdMs: 1600, main: false },
+];
