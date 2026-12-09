@@ -477,6 +477,16 @@
     }
   }
 
+  .project-link {
+    border-bottom: 1px solid theme("colors.line");
+    padding-bottom: 2px;
+    transition: border-color 0.25s;
+  }
+
+  .project-link:hover {
+    border-color: theme("colors.acc");
+  }
+
   /* photo détourée en cercle doux, fondue dans le fond */
   .portrait {
     display: block;

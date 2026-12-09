@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import type { IconType } from "react-icons";
 import {
   SiClaude, SiFastapi, SiGit, SiGithub, SiJavascript, SiMongodb, SiMysql, SiNestjs, SiNextdotjs, SiNodedotjs,
@@ -5,58 +6,43 @@ import {
   SiVercel, SiVuedotjs, SiWordpress,
 } from "react-icons/si";
 
-export const projects = [
+import countriesQuiz from "../public/screenshots/countriesQuizChallenge.png";
+import eisenhowerTodo from "../public/screenshots/eisenhowerTodoApp.png";
+import studioRary from "../public/screenshots/studioRary.png";
+
+// wide : carte sur toute la largeur de la grille
+export const projects: {
+  title: string;
+  description: string;
+  tags: string[];
+  image: StaticImageData;
+  url: string;
+  github?: string;
+  wide?: boolean;
+}[] = [
   {
-    id: 1,
+    title: "Studio Rary",
+    description: "Site vitrine multilingue pour un studio d'architecture à Madagascar, livré clé en main.",
+    tags: ["WordPress", "Multilingue", "SEO"],
+    image: studioRary,
+    url: "https://studiorary.com/",
+    wide: true,
+  },
+  {
     title: "Eisenhower Todo App",
-    image: "../screenshots/eisenhowerTodoApp.png",
-    description:
-      "Voyez en un clin d'oeil vos tâches à prioriser, à planifier, voire à purement et simplement abandonner avec cette TodoApp enrichie d'une matrice d'Eisenhower. Soyez plus organisé que jamais !",
-    type: "frontend",
-    tags: [
-      "React",
-      "Redux-Toolkit",
-      "Persistance des données",
-      "Tailwind CSS",
-      "Responsive",
-    ],
+    description: "Une todo-list enrichie d'une matrice d'Eisenhower.",
+    tags: ["React", "Redux Toolkit", "Tailwind"],
+    image: eisenhowerTodo,
     url: "https://todo-app-samyleedev.vercel.app/",
     github: "https://github.com/samyleedev/todo-app",
   },
   {
-    id: 2,
-    title: "Countries Quiz Challenge",
-    image: "../screenshots/countriesQuizChallenge.png",
-    description:
-      "Testez vos connaissances géographiques avec cet élégant petit quiz. Attention, vous n'aurez pas le droit à l'erreur ! Ceci est ma solution au challenge proposé par devchallenges.io.",
-    type: "frontend",
-    tags: [
-      "React",
-      "Redux-Toolkit",
-      "Sass",
-      "Responsive",
-      "API",
-      "Intégration",
-      "Challenge",
-    ],
+    title: "Countries Quiz",
+    description: "Un petit quiz de géographie, sans droit à l'erreur.",
+    tags: ["React", "Sass", "API"],
+    image: countriesQuiz,
     url: "https://country-quiz-master-devchallenges.vercel.app/",
     github: "https://github.com/samyleedev/country-quiz-master-devchallenges",
-  },
-  {
-    id: 3,
-    title: "Studio Rary",
-    image: "../screenshots/studioRary.png",
-    description:
-      "Site vitrine/portfolio remis clé en main pour Studio Rary, un studio d'architecture et de design d'intérieur basé à Madagascar. Réalisé avec WordPress à partir des maquettes fournies par le client, le site est multilingue (malgache, français, anglais) et, bien sûr, entièrement responsive.",
-    type: "wordpress",
-    tags: [
-      "Wordpress",
-      "Elementor",
-      "Multilingue",
-      "SEO",
-      "Responsive",
-    ],
-    url: "https://studiorary.com/",
   },
 ];
 
