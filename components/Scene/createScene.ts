@@ -3,8 +3,12 @@ import { createMetamorphosis } from "./metamorphosis";
 
 type Cam = { p: [number, number, number]; l: [number, number, number] };
 
-// une caméra par scène : position p, point visé l
-const CAMS: Cam[] = [{ p: [0, 1.1, 7], l: [0, 0.2, -3] }];
+// une caméra par scène (océan, houle, vague) : position p, point visé l
+const CAMS: Cam[] = [
+  { p: [0, 1.1, 7], l: [0, 0.2, -3] },
+  { p: [0, 3.4, 10], l: [0, 0, 0] },
+  { p: [-14.5, 0.85, 3.8], l: [0, 1, 0.7] },
+];
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const smoothstep = (a: number, b: number, x: number) => {
@@ -74,7 +78,16 @@ export function createScene(canvas: HTMLCanvasElement) {
       mouse.x += (mouse.tx - mouse.x) * 0.05;
       mouse.y += (mouse.ty - mouse.y) * 0.05;
       u.uTime.value = time;
-      camLerp(Math.min(2.999, progress * 3));
+      const s = Math.min(2.999, progress * 3); // scène courante k et avancée vers la suivante
+      const k = Math.floor(s);
+      const f = smoothstep(0.2, 0.8, s - k);
+      u.uMorph.value = Math.min(2.9999, k + f);
+      camLerp(s);
+      // réglages par scène : la houle se voit plus loin, la vague a des particules plus fines
+      const sea = s < 1 ? 1 : k === 1 ? 1 - f : 0;
+      const wave = k === 1 ? f : k === 2 ? 1 - f : 0;
+      u.uFar.value = lerp(24, 44, sea);
+      u.uSize.value = lerp(0.045, 0.028, wave);
       renderer.render(scene, camera);
     },
     resize,
