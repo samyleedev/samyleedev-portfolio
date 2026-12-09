@@ -155,3 +155,8 @@ export const techCategories: { name: string; items: Tech[] }[] = [
     ],
   },
 ];
+
+export const keywordRows: [string[], string[]] = [
+  ["Architecture", "Besoin", "Tests", "Expérience", "Clean code", "Fiabilité", "Sécurité", "Typage"],
+  ["Algorithmique", "Simplicité", "Design patterns", "Revue de code", "Itération", "CI/CD", "Performance"],
+];

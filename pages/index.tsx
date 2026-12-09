@@ -4,6 +4,7 @@ import About from "../components/About";
 import ContactForm from "../components/ContactForm";
 import Conviction from "../components/Conviction";
 import Hero from "../components/Hero";
+import KeywordBand from "../components/KeywordBand";
 import Nav from "../components/Nav";
 import Skills from "../components/Skills";
 import { useReveal } from "../hooks/useReveal";
@@ -28,6 +29,7 @@ export default function Home() {
         <About />
         <Conviction />
         <Skills />
+        <KeywordBand />
         <section
           id="projects"
           className="px-5 lg:px-10 pt-10 pb-10 h-auto overflow-hidden  dark:bg-slate-700"
