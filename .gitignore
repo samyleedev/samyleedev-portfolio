@@ -30,3 +30,13 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# brainstorming mockups
+.superpowers/
+
+# documents de travail (design, plans, maquette) : locaux, hors Git
+docs/superpowers/
+docs/design/
+
+# fichier régénéré par `next dev` pour les assistants IA
+AGENTS.md
