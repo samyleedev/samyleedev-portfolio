@@ -190,6 +190,13 @@
     visibility: visible;
   }
 
+  /* écran élargi (rotation) menu ouvert : le burger disparaît, le menu aussi */
+  @media (min-width: 861px) {
+    .menu-overlay {
+      display: none;
+    }
+  }
+
   .menu-link {
     display: flex;
     align-items: baseline;

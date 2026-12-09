@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { useScroll } from "../hooks/useScroll";
 import { location, navLinks, socials } from "../utils/data";
@@ -55,6 +55,14 @@ export default function Nav() {
     if (y > max - 4 || (contact && contact.offsetTop - h * SPY_LINE <= y)) current = null;
     setActive(current);
   });
+
+  // Échap ferme le menu mobile
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [open]);
 
   // l'indicateur glisse sous le lien de la section active
   useLayoutEffect(() => {

@@ -10,6 +10,7 @@ const FAILURES: Record<number, string> = {
   429: "Trop d'envois, réessayez plus tard.",
 };
 const SEND_FAILED = "Le message n'a pas pu partir, réessayez.";
+const CAPTCHA_DOWN = "La vérification anti-robot est indisponible : rechargez la page ou désactivez le bloqueur.";
 
 export default function ContactForm() {
   const [token, setToken] = useState<string | null>(null);
@@ -51,25 +52,43 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 grid gap-2.5">
-      <input {...register("name")} aria-label="Nom" placeholder="Nom" autoComplete="name" className="field" />
-      <p className="field-error">{errors.name?.message}</p>
+      <input
+        {...register("name")}
+        aria-label="Nom"
+        aria-invalid={!!errors.name}
+        aria-describedby="name-error"
+        placeholder="Nom"
+        autoComplete="name"
+        className="field"
+      />
+      <p id="name-error" className="field-error">
+        {errors.name?.message}
+      </p>
       <input
         {...register("email")}
         type="email"
         aria-label="Email"
+        aria-invalid={!!errors.email}
+        aria-describedby="email-error"
         placeholder="Email"
         autoComplete="email"
         className="field"
       />
-      <p className="field-error">{errors.email?.message}</p>
+      <p id="email-error" className="field-error">
+        {errors.email?.message}
+      </p>
       <textarea
         {...register("message")}
         aria-label="Votre message"
+        aria-invalid={!!errors.message}
+        aria-describedby="message-error"
         placeholder="Votre message…"
         rows={3}
         className="field resize-none"
       />
-      <p className="field-error">{errors.message?.message}</p>
+      <p id="message-error" className="field-error">
+        {errors.message?.message}
+      </p>
 
       {/* pot de miel : invisible pour les humains, rempli par les robots */}
       <input
@@ -79,7 +98,11 @@ export default function ContactForm() {
         aria-hidden
         className="absolute -left-[9999px] size-px"
       />
-      <Turnstile onToken={setToken} resetKey={resetKey} />
+      <Turnstile
+        onToken={setToken}
+        resetKey={resetKey}
+        onError={() => setStatus({ ok: false, text: CAPTCHA_DOWN })}
+      />
 
       <button type="submit" disabled={!token || isSubmitting} className="glow-button justify-self-start disabled:opacity-50">
         <i aria-hidden />

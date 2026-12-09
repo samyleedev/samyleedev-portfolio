@@ -101,6 +101,15 @@ describe("POST /api/contact", () => {
     expect(new URLSearchParams(init.body).get("response")).toBe("jeton-turnstile");
   });
 
+  it("returns 403 when Turnstile is unreachable", async () => {
+    fetchMock.mockRejectedValueOnce(new TypeError("fetch failed"));
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    const res = await call(valid);
+    expect(res.statusCode).toBe(403);
+    expect(res.body).toEqual({ error: "captcha" });
+    consoleError.mockRestore();
+  });
+
   it("returns 429 on the 6th message from the same IP within an hour", async () => {
     for (let i = 0; i < 5; i++) expect((await call(valid, { ip: "198.51.100.9" })).statusCode).toBe(200);
     const res = await call(valid, { ip: "198.51.100.9" });
