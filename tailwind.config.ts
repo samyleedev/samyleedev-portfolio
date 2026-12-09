@@ -21,15 +21,6 @@ export default {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         hand: ["var(--font-hand)", "cursive"],
       },
-      keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(-100vw)" },
-          "100%": { transform: "translateX(100vw)" },
-        },
-      },
-      animation: {
-        marquee: "marquee linear 30s infinite",
-      },
     },
   },
   plugins: [],

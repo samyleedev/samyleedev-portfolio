@@ -1,10 +1,11 @@
 import Head from "next/head";
-import { projects, technologies } from "../utils/data";
+import { projects } from "../utils/data";
 import About from "../components/About";
 import ContactForm from "../components/ContactForm";
 import Conviction from "../components/Conviction";
 import Hero from "../components/Hero";
 import Nav from "../components/Nav";
+import Skills from "../components/Skills";
 import { useReveal } from "../hooks/useReveal";
 
 export default function Home() {
@@ -26,30 +27,7 @@ export default function Home() {
         <Hero />
         <About />
         <Conviction />
-        <div className="hidden md:flex lg:flex  flex-row w-screen h-40 bg-slate-200 overflow-hidden">
-          {technologies.map(({ title, logo }) => (
-            <div
-              key={title}
-              className="w-52 rounded-xl flex justify-center items-center mx-3 animate-marquee"
-            >
-              <img
-                src={logo}
-                alt={title}
-                className="w-full object-cover transition ease-in-out duration-300 hover:scale-150 cursor-pointer"
-              />
-            </div>
-          ))}
-        </div>
-        <div className="flex md:hidden lg:hidden  flex-row flex-wrap mb-10">
-          {technologies.map(({ title, logo }) => (
-            <div
-              key={title}
-              className="w-24 h-24 rounded-xl flex justify-center items-center m-3 bg-gray-300 p-5  hover:scale-105 cursor-pointer"
-            >
-              <img src={logo} alt={title} className=" object-contain" />
-            </div>
-          ))}
-        </div>
+        <Skills />
         <section
           id="projects"
           className="px-5 lg:px-10 pt-10 pb-10 h-auto overflow-hidden  dark:bg-slate-700"

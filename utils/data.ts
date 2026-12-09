@@ -1,65 +1,9 @@
-export const technologies = [
-  {
-    title: "React",
-    logo: "../logo_technologies/react.png",
-  },
-  {
-    title: "Node.js",
-    logo: "../logo_technologies/nodejs.png",
-  },
-  {
-    title: "Nest.js",
-    logo: "../logo_technologies/nest.png",
-  },
-  {
-    title: "Next.js",
-    logo: "../logo_technologies/nextjs.png",
-  },
-  {
-    title: "HTML",
-    logo: "../logo_technologies/html.png",
-  },
-  {
-    title: "CSS",
-    logo: "../logo_technologies/css.png",
-  },
-  {
-    title: "Tailwind CSS",
-    logo: "../logo_technologies/tailwind.png",
-  },
-  {
-    title: "SASS",
-    logo: "../logo_technologies/sass.png",
-  },
-  {
-    title: "Redux",
-    logo: "../logo_technologies/redux.png",
-  },
-  {
-    title: "SQL",
-    logo: "../logo_technologies/sql.png",
-  },
-  {
-    title: "MySQL",
-    logo: "../logo_technologies/mysql.png",
-  },
-  {
-    title: "PostgreSQL",
-    logo: "../logo_technologies/postgresql.png",
-  },
-  {
-    title: "MongoDB",
-    logo: "../logo_technologies/mongodb.png",
-  },
-  {
-    title: "Javascript",
-    logo: "../logo_technologies/javascript.png",
-  },
-  {
-    title: "Typescript",
-    logo: "../logo_technologies/typescript.png",
-  },
-];
+import type { IconType } from "react-icons";
+import {
+  SiClaude, SiFastapi, SiGit, SiGithub, SiJavascript, SiMongodb, SiMysql, SiNestjs, SiNextdotjs, SiNodedotjs,
+  SiPhp, SiPostgresql, SiPython, SiReact, SiRedis, SiRedux, SiSass, SiSymfony, SiTailwindcss, SiTypescript,
+  SiVercel, SiVuedotjs, SiWordpress,
+} from "react-icons/si";
 
 export const projects = [
   {
@@ -160,5 +104,54 @@ export const pillars = [
   {
     title: "Partir du besoin",
     text: "Comprendre ce que l'utilisateur attend avant de choisir une solution. La technique est un moyen, pas une fin.",
+  },
+];
+
+// color : couleur de la marque au survol (blanc pour les marques sombres, illisibles sur fond noir)
+type Tech = { label: string; Icon: IconType; color: string };
+
+export const techCategories: { name: string; items: Tech[] }[] = [
+  {
+    name: "Front-end",
+    items: [
+      { label: "React", Icon: SiReact, color: "#61dafb" },
+      { label: "Next.js", Icon: SiNextdotjs, color: "#fff" },
+      { label: "Vue.js", Icon: SiVuedotjs, color: "#4fc08d" },
+      { label: "TypeScript", Icon: SiTypescript, color: "#3178c6" },
+      { label: "JavaScript", Icon: SiJavascript, color: "#f7df1e" },
+      { label: "Tailwind CSS", Icon: SiTailwindcss, color: "#06b6d4" },
+      { label: "Redux", Icon: SiRedux, color: "#764abc" },
+      { label: "Sass", Icon: SiSass, color: "#cc6699" },
+    ],
+  },
+  {
+    name: "Back-end",
+    items: [
+      { label: "Node.js", Icon: SiNodedotjs, color: "#5fa04e" },
+      { label: "NestJS", Icon: SiNestjs, color: "#e0234e" },
+      { label: "Python", Icon: SiPython, color: "#3776ab" },
+      { label: "FastAPI", Icon: SiFastapi, color: "#009688" },
+      { label: "PHP", Icon: SiPhp, color: "#777bb4" },
+      { label: "Symfony", Icon: SiSymfony, color: "#fff" },
+    ],
+  },
+  {
+    name: "Données",
+    items: [
+      { label: "PostgreSQL", Icon: SiPostgresql, color: "#4169e1" },
+      { label: "MySQL", Icon: SiMysql, color: "#4479a1" },
+      { label: "MongoDB", Icon: SiMongodb, color: "#47a248" },
+      { label: "Redis", Icon: SiRedis, color: "#ff4438" },
+    ],
+  },
+  {
+    name: "Outils & IA",
+    items: [
+      { label: "Git", Icon: SiGit, color: "#f05032" },
+      { label: "GitHub", Icon: SiGithub, color: "#fff" },
+      { label: "Vercel", Icon: SiVercel, color: "#fff" },
+      { label: "WordPress", Icon: SiWordpress, color: "#fff" },
+      { label: "Claude Code", Icon: SiClaude, color: "#d97757" },
+    ],
   },
 ];
