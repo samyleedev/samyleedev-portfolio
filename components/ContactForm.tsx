@@ -1,71 +1,93 @@
-import { useForm } from "react-hook-form";
-import * as Yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
-import Swal from "sweetalert2";
-import emailjs from "@emailjs/browser";
+import { type BaseSyntheticEvent, useState } from "react";
+import { useForm } from "react-hook-form";
+import { contactSchema, type ContactInput } from "../lib/contactSchema";
+import Turnstile from "./Turnstile";
 
-const ContactForm = () => {
-  const formSchema = Yup.object({
-    name: Yup.string().required("Ce champ est requis."),
-    subject: Yup.string().required("Ce champ est requis."),
-    email: Yup.string()
-      .email("L'adresse email est invalide.")
-      .required("Ce champ est requis."),
-    message: Yup.string().required("Ce champ est requis"),
-  });
+// message affiché selon la réponse de /api/contact
+const FAILURES: Record<number, string> = {
+  403: "Vérification expirée, réessayez.",
+  429: "Trop d'envois, réessayez plus tard.",
+};
+const SEND_FAILED = "Le message n'a pas pu partir, réessayez.";
 
+export default function ContactForm() {
+  const [token, setToken] = useState<string | null>(null);
+  const [resetKey, setResetKey] = useState(0);
+  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
-  } = useForm({
-    resolver: yupResolver(formSchema),
-  });
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm({ resolver: yupResolver(contactSchema) });
 
-  const onSubmit = (data: Yup.InferType<typeof formSchema>) => {
-    reset();
-    emailjs
-      .send(
-        process.env.NEXT_PUBLIC_SERVICE_ID as string,
-        process.env.NEXT_PUBLIC_TEMPLATE_ID as string,
-        data,
-        process.env.NEXT_PUBLIC_USER_ID
-      )
-      .then(() => {
-        reset();
-        Swal.fire({
-          title: "Message envoyé !",
-          text: "Merci ! Je reviens vers vous au plus vite !",
-          icon: "success",
-          confirmButtonText: "Ok",
-        });
-      })
-      .catch(() => {
-        Swal.fire({
-          title: "Oups, une erreur est survenue !",
-          text: "Le message n'a pas été correctement envoyé, réessayez, ou envoyez moi directement un email à l'adresse suivante : samy.levy.dev@gmail.com",
-          icon: "error",
-          confirmButtonText: "Ok",
-        });
+  const onSubmit = async (data: ContactInput, event?: BaseSyntheticEvent) => {
+    setStatus(null);
+    const website = new FormData(event?.target as HTMLFormElement).get("website") ?? "";
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, website, token }),
       });
+      if (res.ok) {
+        reset();
+        setStatus({ ok: true, text: "Merci, votre message est parti." });
+      } else if (res.status === 400) {
+        const { errors } = (await res.json()) as { errors: Partial<Record<keyof ContactInput, string>> };
+        for (const [field, message] of Object.entries(errors)) setError(field as keyof ContactInput, { message });
+      } else {
+        setStatus({ ok: false, text: FAILURES[res.status] ?? SEND_FAILED });
+      }
+    } catch {
+      setStatus({ ok: false, text: SEND_FAILED }); // réseau coupé : le texte reste dans le formulaire
+    } finally {
+      setToken(null);
+      setResetKey((k) => k + 1);
+    }
   };
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="mt-6 grid gap-2.5">
-      <input {...register("name")} placeholder="Nom" className="field" />
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 grid gap-2.5">
+      <input {...register("name")} aria-label="Nom" placeholder="Nom" autoComplete="name" className="field" />
       <p className="field-error">{errors.name?.message}</p>
-      <input {...register("email")} type="email" placeholder="Email" className="field" />
+      <input
+        {...register("email")}
+        type="email"
+        aria-label="Email"
+        placeholder="Email"
+        autoComplete="email"
+        className="field"
+      />
       <p className="field-error">{errors.email?.message}</p>
-      <input {...register("subject")} placeholder="Objet" className="field" />
-      <p className="field-error">{errors.subject?.message}</p>
-      <textarea {...register("message")} placeholder="Votre message…" rows={3} className="field resize-none" />
+      <textarea
+        {...register("message")}
+        aria-label="Votre message"
+        placeholder="Votre message…"
+        rows={3}
+        className="field resize-none"
+      />
       <p className="field-error">{errors.message?.message}</p>
-      <button type="submit" className="glow-button justify-self-start">
+
+      {/* pot de miel : invisible pour les humains, rempli par les robots */}
+      <input
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+        className="absolute -left-[9999px] size-px"
+      />
+      <Turnstile onToken={setToken} resetKey={resetKey} />
+
+      <button type="submit" disabled={!token || isSubmitting} className="glow-button justify-self-start disabled:opacity-50">
         <i aria-hidden />
-        <span>Envoyer</span>
+        <span>{isSubmitting ? "Envoi…" : "Envoyer"}</span>
       </button>
+      <p aria-live="polite" className={`text-sm ${status?.ok ? "text-acc" : "text-[#f7a1a1]"}`}>
+        {status?.text}
+      </p>
     </form>
   );
-};
-
-export default ContactForm;
+}
