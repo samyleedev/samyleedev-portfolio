@@ -25,8 +25,20 @@ async function verifyTurnstile(token: string, ip: string) {
   return data.success === true;
 }
 
-async function sendEmail(input: ContactInput) {
-  void input; // branché sur EmailJS à l'étape suivante
+// envoie le message via l'API REST d'EmailJS, avec la clé privée qui ne quitte jamais le serveur
+async function sendEmail({ name, email, message }: ContactInput) {
+  const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: process.env.EMAILJS_SERVICE_ID,
+      template_id: process.env.EMAILJS_TEMPLATE_ID,
+      user_id: process.env.EMAILJS_PUBLIC_KEY,
+      accessToken: process.env.EMAILJS_PRIVATE_KEY,
+      template_params: { name, email, message, subject: "Message depuis le portfolio", reply_to: email },
+    }),
+  });
+  if (!res.ok) throw new Error(`EmailJS ${res.status}: ${await res.text()}`);
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -55,6 +67,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(400).json({ errors });
   }
 
-  await sendEmail(input);
+  try {
+    await sendEmail(input);
+  } catch (e) {
+    console.error(e); // le détail reste dans les journaux du serveur, jamais dans la réponse
+    return res.status(502).json({ error: "send_failed" });
+  }
   return res.status(200).json({ ok: true });
 }

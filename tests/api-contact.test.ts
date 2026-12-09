@@ -40,10 +40,12 @@ async function call(body: unknown, { method = "POST", ip = `192.0.2.${++nextIp}`
 
 const fetchMock = vi.fn();
 
-// réponses simulées de Turnstile (vérification du jeton)
-function mockServices({ turnstile = true } = {}) {
+// réponses simulées de Turnstile (vérification du jeton) et d'EmailJS (envoi)
+function mockServices({ turnstile = true, email = true } = {}) {
   fetchMock.mockImplementation(async (url: string) =>
-    url.includes("turnstile") ? Response.json({ success: turnstile }) : new Response(null, { status: 200 }),
+    url.includes("turnstile")
+      ? Response.json({ success: turnstile })
+      : new Response(email ? "OK" : "The Public Key is invalid", { status: email ? 200 : 400 }),
   );
 }
 
@@ -112,5 +114,40 @@ describe("POST /api/contact", () => {
     expect(res.statusCode).toBe(429);
     const [, init] = fetchMock.mock.calls[0];
     expect(new URLSearchParams(init.body).get("remoteip")).toBe("203.0.113.7");
+  });
+
+  it("sends template params with subject and reply_to to EmailJS", async () => {
+    vi.stubEnv("EMAILJS_SERVICE_ID", "service");
+    vi.stubEnv("EMAILJS_TEMPLATE_ID", "template");
+    vi.stubEnv("EMAILJS_PUBLIC_KEY", "public");
+    vi.stubEnv("EMAILJS_PRIVATE_KEY", "private");
+    const res = await call({ ...valid, name: "  Ana  " });
+    expect(res.statusCode).toBe(200);
+    const [url, init] = fetchMock.mock.calls[1];
+    expect(url).toBe("https://api.emailjs.com/api/v1.0/email/send");
+    expect(JSON.parse(init.body)).toEqual({
+      service_id: "service",
+      template_id: "template",
+      user_id: "public",
+      accessToken: "private",
+      template_params: {
+        name: "Ana",
+        email: "ana@example.com",
+        message: "Bonjour, parlons de votre projet.",
+        subject: "Message depuis le portfolio",
+        reply_to: "ana@example.com",
+      },
+    });
+    vi.unstubAllEnvs();
+  });
+
+  it("returns 502 without details when EmailJS fails", async () => {
+    mockServices({ email: false });
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    const res = await call(valid);
+    expect(res.statusCode).toBe(502);
+    expect(res.body).toEqual({ error: "send_failed" });
+    expect(consoleError).toHaveBeenCalled();
+    consoleError.mockRestore();
   });
 });
