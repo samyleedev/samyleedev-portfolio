@@ -9,7 +9,7 @@ const V = 120;
 // Les scènes, dans l'ordre du défilement : 0 océan, 1 houle, 2 vague déferlante, 3 baie de Saint-Jean-de-Luz.
 const HEAD = /* glsl */ `
   uniform float uMorph;
-  attribute vec3 aEnd, aEndCol; attribute float aSea;  // la baie (voir bay.ts)
+  attribute vec3 aEnd, aEndCol; attribute float aSea, aMast;  // la baie et l'antenne de la Rhune (voir bay.ts)
   uniform float uRip; uniform vec3 uMouse;              // la souris sur l'eau (voir createScene)
   uniform vec4 uTrail[${TRAIL}]; uniform float uTrailT[${TRAIL}];  // son sillage (voir wake.ts)
   float gHi = 0., gEa = 1.;  // surbrillance et opacité calculées par mid()
@@ -76,7 +76,7 @@ const HEAD = /* glsl */ `
     // la baie : la mer ondule doucement, la terre scintille à peine
     vec3 q = aEnd;
     if (aSea > .5) q.y += .1 * sin(q.x * .45 + q.z * .32 + t * .9) + .05 * sin(q.x * 1.3 - t * 1.1 + q.z * .2) + .03 * cos(q.z * 1.7 + t * 1.4);
-    else q += vec3(sin(t * .5 + aRand * 40.), sin(t * .7 + aRand * 25.) * .6, cos(t * .4 + aRand * 30.)) * .06;
+    else if (aMast < .5) q += vec3(sin(t * .5 + aRand * 40.), sin(t * .7 + aRand * 25.) * .6, cos(t * .4 + aRand * 30.)) * .06;
     return q;
   }`;
 
@@ -96,7 +96,8 @@ const BODY = /* glsl */ `
   if (k > 1.5) { // vers la baie : couleurs finales, la terre plus lumineuse que la mer
     baseC = mix(aColor, aEndCol, e);
     hi = mix(hi, aSea > .5 ? .03 : .1 + aEnd.y * .06, e);
-    ea = (1. + 1.4 * e * (1. - aSea)) * mix(1., .65, e); }
+    ea = (1. + 1.4 * e * (1. - aSea)) * mix(1., .65, e);
+    if (aMast > .5) hi *= 1. - e; }  // l'antenne garde son rouge et blanc
   { // « Onde » : la souris fait des ronds dans l'océan et la houle…
     float wS = k < .5 ? 1. : (k < 1.5 ? 1. - e : 0.);
     float dm = distance(p.xz, uMouse.xz), ring = exp(-dm * dm * .035) * sin(dm * 1.6 - uTime * 2.8);

@@ -11,15 +11,22 @@ const KX = 111.32 * Math.cos((CLAT * Math.PI) / 180); // km par degré de longit
 const KY = 111.32; // km par degré de latitude
 const SC = 0.25; // km par unité de la scène
 const VEX = 3.1; // exagération du relief
-const BEARING = Math.atan2((-1.6342 - CLNG) * KX, (43.3085 - CLAT) * KY); // direction de la Rhune
+const RHUNE: [number, number] = [43.3085, -1.6342];
+const BEARING = Math.atan2((RHUNE[1] - CLNG) * KX, (RHUNE[0] - CLAT) * KY); // direction de la Rhune
 const TOWN: [number, number] = [43.3875, -1.664]; // Saint-Jean-de-Luz / Ciboure
 const TOWN_LIGHTS = new THREE.Color("#ffd49a");
 const CIBOURE: [number, number] = [43.385, -1.67];
+// l'antenne au sommet de la Rhune, à peine visible : une particule sur MAST_EVERY, bandes rouges et blanches
+const MAST_EVERY = 150;
+const MAST_HEIGHT = 0.55;
+const MAST_BANDS = 7;
+const MAST_RED = new THREE.Color("#3a1612");
+const MAST_WHITE = new THREE.Color("#3c424c");
 
 /**
  * Place `count` particules sur la baie : mer, côte, ville éclairée et relief jusqu'à la Rhune.
- * Renvoie leurs positions et couleurs finales, un drapeau « mer » par particule, et le pied et
- * le haut de la tige du point sur Ciboure.
+ * Renvoie leurs positions et couleurs finales, un drapeau « mer » par particule, un drapeau
+ * « antenne », la place de son feu, et le pied et le haut de la tige du point sur Ciboure.
  */
 export function buildBay(dem: Dem, count: number) {
   const { nx, nz, h: heights, bbox: [LAT0, LAT1, LNG0, LNG1] } = dem;
@@ -44,11 +51,30 @@ export function buildBay(dem: Dem, count: number) {
     return new THREE.Vector3((Math.sin(da) * r) / SC, y, (-Math.cos(da) * r) / SC);
   };
 
+  // position dans la scène d'un lieu, posé sur le relief
+  const placeAt = ([lat, lng]: [number, number]) => {
+    const dn = (lat - CLAT) * KY;
+    const de = (lng - CLNG) * KX;
+    return toScene(Math.atan2(de, dn), Math.hypot(dn, de), ((Math.max(0, heightAt(lat, lng) ?? 0) / 1000) * VEX) / SC);
+  };
+  const summit = placeAt(RHUNE);
+
   const end = new Float32Array(count * 3);
   const endColor = new Float32Array(count * 3);
   const sea = new Float32Array(count);
+  const mast = new Float32Array(count);
 
   for (let i = 0; i < count; i++) {
+    if (i % MAST_EVERY === 0) {
+      // le mât s'affine vers le haut
+      const t = Math.random();
+      const spread = 0.04 * (1 - t);
+      end.set([summit.x + (Math.random() - 0.5) * spread, summit.y + t * MAST_HEIGHT, summit.z + (Math.random() - 0.5) * spread], i * 3);
+      const c = Math.floor(t * MAST_BANDS) % 2 ? MAST_WHITE : MAST_RED;
+      endColor.set([c.r, c.g, c.b], i * 3);
+      mast[i] = 1;
+      continue;
+    }
     let ang = 0;
     let r = 0;
     let h: number | null = null;
@@ -92,11 +118,10 @@ export function buildBay(dem: Dem, count: number) {
     sea[i] = isSea ? 1 : 0;
   }
 
-  const [lat, lng] = CIBOURE;
-  const dn = (lat - CLAT) * KY;
-  const de = (lng - CLNG) * KX;
-  const ground = toScene(Math.atan2(de, dn), Math.hypot(dn, de), ((Math.max(0, heightAt(lat, lng) ?? 0) / 1000) * VEX) / SC);
+  const ground = placeAt(CIBOURE);
   const top = ground.clone().add(new THREE.Vector3(0, 1.5, 0));
 
-  return { end, endColor, sea, pin: { ground, top } };
+  const beacon = summit.clone().add(new THREE.Vector3(0, MAST_HEIGHT, 0));
+
+  return { end, endColor, sea, mast, beacon, pin: { ground, top } };
 }

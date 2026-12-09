@@ -19,19 +19,56 @@ export const smoothstep = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
+// halo rouge du feu de l'antenne : un dégradé radial, blanc au cœur
+function createBeacon() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d")!;
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, "rgba(255, 230, 220, 1)");
+  grad.addColorStop(0.1, "rgba(255, 60, 40, 0.9)");
+  grad.addColorStop(0.35, "rgba(255, 30, 20, 0.25)");
+  grad.addColorStop(1, "rgba(255, 0, 0, 0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  const material = new THREE.SpriteMaterial({
+    map: new THREE.CanvasTexture(c),
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    opacity: 0,
+  });
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.setScalar(0.3);
+  return sprite;
+}
+
 export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
   // lève une erreur si WebGL est indisponible : l'appelant garde alors le simple dégradé
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 760 ? 1.5 : 2)); // mobile : moins de pixels à calculer
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: false,
+    alpha: true,
+  });
+  renderer.setPixelRatio(
+    Math.min(devicePixelRatio, innerWidth < 760 ? 1.5 : 2),
+  ); // mobile : moins de pixels à calculer
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
   const points = createMetamorphosis();
   const material = points.material as THREE.ShaderMaterial;
   const u = material.uniforms;
   scene.add(points);
+  const beacon = createBeacon();
+  scene.add(beacon);
 
   // la baie arrive avec le relief, chargé à part (90 ko)
-  const pin = { ground: new THREE.Vector3(), top: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3() };
+  const pin = {
+    ground: new THREE.Vector3(),
+    top: new THREE.Vector3(),
+    a: new THREE.Vector3(),
+    b: new THREE.Vector3(),
+  };
   const pinLine = pinEl.querySelector<HTMLElement>(".pin-line")!;
   let disposed = false;
   fetch("/dem.json")
@@ -39,9 +76,23 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
     .then((dem) => {
       if (disposed) return;
       const bay = buildBay(dem, points.geometry.attributes.position.count);
-      points.geometry.setAttribute("aEnd", new THREE.BufferAttribute(bay.end, 3));
-      points.geometry.setAttribute("aEndCol", new THREE.BufferAttribute(bay.endColor, 3));
-      points.geometry.setAttribute("aSea", new THREE.BufferAttribute(bay.sea, 1));
+      points.geometry.setAttribute(
+        "aEnd",
+        new THREE.BufferAttribute(bay.end, 3),
+      );
+      points.geometry.setAttribute(
+        "aEndCol",
+        new THREE.BufferAttribute(bay.endColor, 3),
+      );
+      points.geometry.setAttribute(
+        "aSea",
+        new THREE.BufferAttribute(bay.sea, 1),
+      );
+      points.geometry.setAttribute(
+        "aMast",
+        new THREE.BufferAttribute(bay.mast, 1),
+      );
+      beacon.position.copy(bay.beacon);
       pin.ground.copy(bay.pin.ground);
       pin.top.copy(bay.pin.top);
     })
@@ -55,7 +106,8 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
     mouse.lastMove = performance.now();
   };
   const onMouseMove = (e: MouseEvent) => onPointer(e.clientX, e.clientY);
-  const onTouchMove = (e: TouchEvent) => onPointer(e.touches[0].clientX, e.touches[0].clientY);
+  const onTouchMove = (e: TouchEvent) =>
+    onPointer(e.touches[0].clientX, e.touches[0].clientY);
   addEventListener("mousemove", onMouseMove);
   addEventListener("touchmove", onTouchMove, { passive: true });
 
@@ -88,7 +140,11 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
       lerp(a.p[1], b.p[1], f) - mouse.y * 0.4,
       lerp(a.p[2], b.p[2], f),
     );
-    look.set(lerp(a.l[0], b.l[0], f), lerp(a.l[1], b.l[1], f), lerp(a.l[2], b.l[2], f));
+    look.set(
+      lerp(a.l[0], b.l[0], f),
+      lerp(a.l[1], b.l[1], f),
+      lerp(a.l[2], b.l[2], f),
+    );
     camera.lookAt(look);
   }
 
@@ -127,12 +183,17 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
       const h = canvas.clientHeight;
       const shiftX = w > 900 ? bayIn * 0.17 : 0;
       const shiftY = w <= 760 ? bayIn * 0.34 : 0;
-      if (shiftX > 0 || shiftY > 0) camera.setViewOffset(w, h, -w * shiftX, h * shiftY, w, h);
+      if (shiftX > 0 || shiftY > 0)
+        camera.setViewOffset(w, h, -w * shiftX, h * shiftY, w, h);
       else camera.clearViewOffset();
       // écran en portrait : champ élargi pour garder l'océan, la vague et la Rhune dans le cadre
       if (camera.aspect < 1) {
         const widen = Math.min(1.9, 1.15 / camera.aspect);
-        camera.fov = (2 * Math.atan(Math.tan((camera.fov * Math.PI) / 360) * widen) * 180) / Math.PI;
+        camera.fov =
+          (2 *
+            Math.atan(Math.tan((camera.fov * Math.PI) / 360) * widen) *
+            180) /
+          Math.PI;
       }
       camera.updateProjectionMatrix();
       // dans la baie, la caméra dérive lentement
@@ -148,10 +209,10 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
         u.uMouse.value.lerp(hit, 0.07);
         wake.sample(u.uMouse.value, time);
       }
-      renderer.render(scene, camera);
-
-      // le point sur Ciboure suit la caméra ; il n'apparaît qu'à l'arrivée dans la baie
+      // le point sur Ciboure et le feu de l'antenne n'apparaissent qu'à l'arrivée dans la baie ; le feu clignote
       const shown = smoothstep(0.6, 1, bayIn);
+      beacon.material.opacity =
+        shown * Math.pow(0.5 + 0.5 * Math.sin(time * 2.5), 6);
       pinEl.style.opacity = String(shown);
       if (shown > 0) {
         pin.a.copy(pin.top).project(camera);
@@ -161,6 +222,7 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
         pinEl.style.transform = `translate(${x}px, ${y}px)`;
         pinLine.style.height = `${Math.max(0, (-pin.b.y * 0.5 + 0.5) * h - y)}px`;
       }
+      renderer.render(scene, camera);
     },
     resize,
     dispose() {
@@ -172,6 +234,8 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
       canvas.removeEventListener("webglcontextrestored", onRestored);
       points.geometry.dispose();
       material.dispose();
+      beacon.material.map?.dispose();
+      beacon.material.dispose();
       renderer.dispose();
     },
   };
