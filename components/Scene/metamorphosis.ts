@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { ramp, waveMat } from "./material";
+import { TRAIL } from "./wake";
 
 // grille de particules (U le long de l'horizon, V vers le large) qui change de forme au défilement
 const U = 260;
@@ -9,6 +10,8 @@ const V = 120;
 const HEAD = /* glsl */ `
   uniform float uMorph;
   attribute vec3 aEnd, aEndCol; attribute float aSea;  // la baie (voir bay.ts)
+  uniform float uRip; uniform vec3 uMouse;              // la souris sur l'eau (voir createScene)
+  uniform vec4 uTrail[${TRAIL}]; uniform float uTrailT[${TRAIL}];  // son sillage (voir wake.ts)
   float gHi = 0., gEa = 1.;  // surbrillance et opacité calculées par mid()
 
   // la vague déferlante. Repère : x le long de la crête (épaule à gauche, partie cassée à droite),
@@ -93,7 +96,30 @@ const BODY = /* glsl */ `
   if (k > 1.5) { // vers la baie : couleurs finales, la terre plus lumineuse que la mer
     baseC = mix(aColor, aEndCol, e);
     hi = mix(hi, aSea > .5 ? .03 : .1 + aEnd.y * .06, e);
-    ea = (1. + 1.4 * e * (1. - aSea)) * mix(1., .65, e); }`;
+    ea = (1. + 1.4 * e * (1. - aSea)) * mix(1., .65, e); }
+  { // « Onde » : la souris fait des ronds dans l'océan et la houle…
+    float wS = k < .5 ? 1. : (k < 1.5 ? 1. - e : 0.);
+    float dm = distance(p.xz, uMouse.xz), ring = exp(-dm * dm * .035) * sin(dm * 1.6 - uTime * 2.8);
+    p.y += uRip * wS * .2 * ring;
+    hi += uRip * wS * max(0., ring) * exp(-dm * .12) * .35;
+    // … et de petits roulis dans le sens de son geste sur la mer devant la vague et dans la baie
+    float wM = (k > .5 && k < 1.5 ? e : (k > 1.5 && k < 2.5 ? 1. - e : 0.)) * step(.73, position.y);
+    float bay = k > 1.5 ? e : 0.;
+    float wB = bay * aSea + wM * (1. - bay), sc = mix(.45, 1., bay);
+    if (wB > .01) {
+      float roll = 0.;
+      for (int i = 0; i < ${TRAIL}; i++) {
+        float age = uTime - uTrailT[i];
+        if (age < 0. || age > 3.2) continue;
+        vec2 dir = uTrail[i].zw, rel = (p.xz - uTrail[i].xy) / sc;
+        float along = dot(rel, dir), perp = dot(rel, vec2(-dir.y, dir.x));
+        float front = along - age * 1.6, wide = 1.2 + age * 1.4;
+        // apparition et extinction progressives
+        float env = exp(-perp * perp / (wide * wide) - front * front / 6.) * pow(1. - age / 3.2, 2.) * smoothstep(0., .5, age);
+        roll += env * sin(along * 1.1 - age * 3.2);
+      }
+      p.y += wB * .22 * sc * roll; hi += wB * max(0., roll) * .3; ea *= 1. + wB * max(0., roll) * .25;
+    } }`;
 
 export function createMetamorphosis() {
   const n = U * V;
@@ -111,7 +137,19 @@ export function createMetamorphosis() {
   geometry.setAttribute("aRand", new THREE.BufferAttribute(rand, 1));
   geometry.setAttribute("aColor", new THREE.BufferAttribute(color, 3));
 
-  const material = waveMat(HEAD, BODY, { uMorph: { value: 0 } }, 0.045, 44);
+  const material = waveMat(
+    HEAD,
+    BODY,
+    {
+      uMorph: { value: 0 },
+      uRip: { value: 0 },
+      uMouse: { value: new THREE.Vector3(0, 0, -100) },
+      uTrail: { value: [] },
+      uTrailT: { value: [] },
+    },
+    0.045,
+    44,
+  );
   const points = new THREE.Points(geometry, material);
   points.frustumCulled = false;
   return points;

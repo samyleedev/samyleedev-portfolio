@@ -632,6 +632,28 @@
     }
   }
 
+  .cursor-dot {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 10px theme("colors.acc");
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  @media (hover: none) {
+    .cursor-dot {
+      display: none;
+    }
+  }
+
   /* photo détourée en cercle doux, fondue dans le fond */
   .portrait {
     display: block;

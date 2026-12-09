@@ -2,6 +2,7 @@ import Head from "next/head";
 import About from "../components/About";
 import Contact from "../components/Contact";
 import Conviction from "../components/Conviction";
+import CursorDot from "../components/CursorDot";
 import Footer from "../components/Footer";
 import Hero from "../components/Hero";
 import KeywordBand from "../components/KeywordBand";
@@ -37,6 +38,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <CursorDot />
     </>
   );
 }

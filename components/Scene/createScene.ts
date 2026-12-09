@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { buildBay, type Dem } from "./bay";
 import { createMetamorphosis } from "./metamorphosis";
+import { createWake } from "./wake";
 
 type Cam = { p: [number, number, number]; l: [number, number, number] };
 
@@ -46,13 +47,25 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
     })
     .catch(() => {}); // sans relief, la page reste utilisable : la scène s'arrête à la vague
 
-  // la souris décale légèrement la caméra (parallaxe), avec un lissage
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-  const onMouseMove = (e: MouseEvent) => {
-    mouse.tx = (e.clientX / innerWidth) * 2 - 1;
-    mouse.ty = (e.clientY / innerHeight) * 2 - 1;
+  // la souris (ou le doigt) décale légèrement la caméra, avec un lissage, et fait onduler l'eau
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0, lastMove: -Infinity };
+  const onPointer = (x: number, y: number) => {
+    mouse.tx = (x / innerWidth) * 2 - 1;
+    mouse.ty = (y / innerHeight) * 2 - 1;
+    mouse.lastMove = performance.now();
   };
+  const onMouseMove = (e: MouseEvent) => onPointer(e.clientX, e.clientY);
+  const onTouchMove = (e: TouchEvent) => onPointer(e.touches[0].clientX, e.touches[0].clientY);
   addEventListener("mousemove", onMouseMove);
+  addEventListener("touchmove", onTouchMove, { passive: true });
+
+  const wake = createWake();
+  u.uTrail.value = wake.trail;
+  u.uTrailT.value = wake.times;
+  const raycaster = new THREE.Raycaster();
+  const water = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const pointer = new THREE.Vector2();
+  const hit = new THREE.Vector3();
 
   // contexte WebGL perdu (veille, trop d'onglets…) : on met en pause jusqu'à sa restauration
   let lost = false;
@@ -126,6 +139,15 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
       camera.position.x += Math.sin(time * 0.13) * 0.9 * bayIn;
       camera.position.y += Math.sin(time * 0.21) * 0.1 * bayIn;
       camera.position.z -= (Math.sin(time * 0.09) * 0.5 + 0.5) * 1.5 * bayIn;
+
+      // les ondulations montent quand la souris bouge et s'éteignent 1,6 s après son arrêt
+      const moving = performance.now() - mouse.lastMove < 1600 ? 1 : 0;
+      u.uRip.value += (moving - u.uRip.value) * 0.03;
+      raycaster.setFromCamera(pointer.set(mouse.tx, -mouse.ty), camera);
+      if (raycaster.ray.intersectPlane(water, hit)) {
+        u.uMouse.value.lerp(hit, 0.07);
+        wake.sample(u.uMouse.value, time);
+      }
       renderer.render(scene, camera);
 
       // le point sur Ciboure suit la caméra ; il n'apparaît qu'à l'arrivée dans la baie
@@ -144,6 +166,7 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
     dispose() {
       disposed = true;
       removeEventListener("mousemove", onMouseMove);
+      removeEventListener("touchmove", onTouchMove);
       removeEventListener("resize", resize);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
