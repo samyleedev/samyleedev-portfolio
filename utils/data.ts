@@ -115,3 +115,18 @@ export const projects = [
     url: "https://studiorary.com/",
   },
 ];
+
+export const navLinks = [
+  { id: "whoami", label: "Qui suis-je" },
+  { id: "conviction", label: "Conviction" },
+  { id: "skills", label: "Compétences" },
+  { id: "projects", label: "Projets" },
+];
+
+// un lien à null n'est pas affiché (LinkedIn : URL à fournir)
+export const socials: { github: string; linkedin: string | null } = {
+  github: "https://github.com/samyleedev",
+  linkedin: null,
+};
+
+export const location = "Ciboure · Pays basque";
