@@ -1,5 +1,3 @@
-import { MdEmojiPeople, MdEmail, MdSubject, MdMessage } from "react-icons/md";
-import { SiMinutemailer } from "react-icons/si";
 import { useForm } from "react-hook-form";
 import * as Yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -53,70 +51,20 @@ const ContactForm = () => {
       });
   };
   return (
-    <div className="flex flex-col h-fit p-4  w-full md:w-1/2 rounded-lg">
-      <p className="text-xs mb-3 dark:text-white">
-        Tous les champs sont obligatoires
-      </p>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="p-2 flex items-center text-xl bg-white dark:bg-slate-600  mb-3">
-          <i className="text-2xl mr-2">
-            <MdEmojiPeople />
-          </i>
-          <input
-            type="text"
-            {...register("name")}
-            placeholder="Nom"
-            className="flex-2 bg-white dark:bg-slate-600 w-full "
-          />
-        </div>
-        <p className="text-red-600">{errors.name?.message}</p>
-        <div className="p-2 flex items-center text-xl bg-white dark:bg-slate-600 mb-3">
-          <i className="text-2xl mr-2">
-            <MdEmail />
-          </i>
-          <input
-            type="text"
-            {...register("email")}
-            placeholder="Email"
-            className="flex-2 bg-white dark:bg-slate-600 w-full"
-          />
-        </div>
-        <p className="text-red-600">{errors.email?.message}</p>
-        <div className="p-2 flex items-center text-xl bg-white dark:bg-slate-600  mb-3">
-          <i className="text-2xl mr-2">
-            <MdSubject />
-          </i>
-          <input
-            type="text"
-            {...register("subject")}
-            placeholder="Objet"
-            className="flex-2 bg-white dark:bg-slate-600 w-full"
-          />
-        </div>
-        <p className="text-red-600">{errors.subject?.message}</p>
-        <div className="p-2 flex items-start text-xl bg-white dark:bg-slate-600  mb-3">
-          <i className="text-2xl mr-2">
-            <MdMessage />
-          </i>
-          <textarea
-            {...register("message")}
-            placeholder="Votre message..."
-            rows={4}
-            className="flex-2 bg-white dark:bg-slate-600 w-full"
-          />
-        </div>
-        <p className="text-red-600">{errors.message?.message}</p>
-        <button
-          type="submit"
-          className="flex justify-center items-center text-xl p-3 cursor-pointer bg-gradient-to-r from-rose-600 to-red-500 rounded-xl"
-        >
-          <i className="text-2xl mx-2">
-            <SiMinutemailer />
-          </i>
-          Envoyer le message !
-        </button>
-      </form>
-    </div>
+    <form onSubmit={handleSubmit(onSubmit)} className="mt-6 grid gap-2.5">
+      <input {...register("name")} placeholder="Nom" className="field" />
+      <p className="field-error">{errors.name?.message}</p>
+      <input {...register("email")} type="email" placeholder="Email" className="field" />
+      <p className="field-error">{errors.email?.message}</p>
+      <input {...register("subject")} placeholder="Objet" className="field" />
+      <p className="field-error">{errors.subject?.message}</p>
+      <textarea {...register("message")} placeholder="Votre message…" rows={3} className="field resize-none" />
+      <p className="field-error">{errors.message?.message}</p>
+      <button type="submit" className="glow-button justify-self-start">
+        <i aria-hidden />
+        <span>Envoyer</span>
+      </button>
+    </form>
   );
 };
 
