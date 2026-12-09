@@ -13,6 +13,7 @@ export default function Scene() {
   const reduced = usePrefersReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let disposed = false;
@@ -22,7 +23,7 @@ export default function Scene() {
       if (disposed) return;
       let scene: ReturnType<typeof createScene>;
       try {
-        scene = createScene(canvasRef.current!);
+        scene = createScene(canvasRef.current!, pinRef.current!);
       } catch {
         return;
       }
@@ -69,9 +70,17 @@ export default function Scene() {
   }, [reduced]);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-      <div ref={glowRef} className="scene-glow" />
-      <canvas ref={canvasRef} className="absolute inset-0 size-full" />
+    <div className="pointer-events-none fixed inset-0 -z-10">
+      <div ref={glowRef} aria-hidden className="scene-glow" />
+      <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full" />
+      <div ref={pinRef} className="location-pin">
+        <span className="pin-line" />
+        <i />
+        <p>
+          <b>Je suis basé ici</b>
+          <small>Ciboure · Pays basque</small>
+        </p>
+      </div>
     </div>
   );
 }

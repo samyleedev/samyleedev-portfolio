@@ -5,9 +5,10 @@ import { ramp, waveMat } from "./material";
 const U = 260;
 const V = 120;
 
-// Les scènes, dans l'ordre du défilement : 0 océan, 1 houle, 2 vague déferlante.
+// Les scènes, dans l'ordre du défilement : 0 océan, 1 houle, 2 vague déferlante, 3 baie de Saint-Jean-de-Luz.
 const HEAD = /* glsl */ `
   uniform float uMorph;
+  attribute vec3 aEnd, aEndCol; attribute float aSea;  // la baie (voir bay.ts)
   float gHi = 0., gEa = 1.;  // surbrillance et opacité calculées par mid()
 
   // la vague déferlante. Repère : x le long de la crête (épaule à gauche, partie cassée à droite),
@@ -68,14 +69,19 @@ const HEAD = /* glsl */ `
       if (k < .5) return vec3(x, .35 * (sin(x*.55 + t*.9) + cos(z*.45 + t*.7)), z);
       return vec3(x, 1.1 * sin(x*.38 - t*1.3 + z*.12) + .25 * sin(z*.9 + t), z);
     }
-    return mid(uv);
+    if (k < 2.5) return mid(uv);
+    // la baie : la mer ondule doucement, la terre scintille à peine
+    vec3 q = aEnd;
+    if (aSea > .5) q.y += .1 * sin(q.x * .45 + q.z * .32 + t * .9) + .05 * sin(q.x * 1.3 - t * 1.1 + q.z * .2) + .03 * cos(q.z * 1.7 + t * 1.4);
+    else q += vec3(sin(t * .5 + aRand * 40.), sin(t * .7 + aRand * 25.) * .6, cos(t * .4 + aRand * 30.)) * .06;
+    return q;
   }`;
 
 // uMorph = k + f : passage de la scène k à la suivante, chaque particule avec un léger décalage
 const BODY = /* glsl */ `
   float k = floor(uMorph), f = uMorph - k;
   float e = smoothstep(0., 1., clamp(f * 1.5 - aRand * .5, 0., 1.));
-  p = mix(shape(k, p.xy), shape(min(k + 1., 2.), p.xy), e);
+  p = mix(shape(k, p.xy), shape(min(k + 1., 3.), p.xy), e);
   hi = clamp(p.y * .35, 0., .6);
   { // bords du plan invisibles tant qu'on est sur l'océan ou la houle : fondu latéral et au premier plan
     float ws = k < .5 ? 1. : (k < 1.5 ? 1. - e : 0.);
@@ -83,7 +89,11 @@ const BODY = /* glsl */ `
     ea *= mix(1., edge, ws); }
   { // poids de la vague déferlante : sa surbrillance et son opacité
     float w2 = k > .5 && k < 1.5 ? e : (k > 1.5 && k < 2.5 ? 1. - e : 0.);
-    mid(position.xy); hi = mix(hi, gHi, w2); ea *= mix(1., gEa * .75, w2); }`;
+    mid(position.xy); hi = mix(hi, gHi, w2); ea *= mix(1., gEa * .75, w2); }
+  if (k > 1.5) { // vers la baie : couleurs finales, la terre plus lumineuse que la mer
+    baseC = mix(aColor, aEndCol, e);
+    hi = mix(hi, aSea > .5 ? .03 : .1 + aEnd.y * .06, e);
+    ea = (1. + 1.4 * e * (1. - aSea)) * mix(1., .65, e); }`;
 
 export function createMetamorphosis() {
   const n = U * V;

@@ -1,13 +1,15 @@
 import * as THREE from "three";
+import { buildBay, type Dem } from "./bay";
 import { createMetamorphosis } from "./metamorphosis";
 
 type Cam = { p: [number, number, number]; l: [number, number, number] };
 
-// une caméra par scène (océan, houle, vague) : position p, point visé l
+// une caméra par scène (océan, houle, vague, baie) : position p, point visé l
 const CAMS: Cam[] = [
   { p: [0, 1.1, 7], l: [0, 0.2, -3] },
   { p: [0, 3.4, 10], l: [0, 0, 0] },
   { p: [-14.5, 0.85, 3.8], l: [0, 1, 0.7] },
+  { p: [0, 2.3, 0.5], l: [0, 2.6, -54] },
 ];
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -16,7 +18,7 @@ export const smoothstep = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
-export function createScene(canvas: HTMLCanvasElement) {
+export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
   // lève une erreur si WebGL est indisponible : l'appelant garde alors le simple dégradé
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 760 ? 1.5 : 2)); // mobile : moins de pixels à calculer
@@ -26,6 +28,23 @@ export function createScene(canvas: HTMLCanvasElement) {
   const material = points.material as THREE.ShaderMaterial;
   const u = material.uniforms;
   scene.add(points);
+
+  // la baie arrive avec le relief, chargé à part (90 ko)
+  const pin = { ground: new THREE.Vector3(), top: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3() };
+  const pinLine = pinEl.querySelector<HTMLElement>(".pin-line")!;
+  let disposed = false;
+  fetch("/dem.json")
+    .then((res) => res.json() as Promise<Dem>)
+    .then((dem) => {
+      if (disposed) return;
+      const bay = buildBay(dem, points.geometry.attributes.position.count);
+      points.geometry.setAttribute("aEnd", new THREE.BufferAttribute(bay.end, 3));
+      points.geometry.setAttribute("aEndCol", new THREE.BufferAttribute(bay.endColor, 3));
+      points.geometry.setAttribute("aSea", new THREE.BufferAttribute(bay.sea, 1));
+      pin.ground.copy(bay.pin.ground);
+      pin.top.copy(bay.pin.top);
+    })
+    .catch(() => {}); // sans relief, la page reste utilisable : la scène s'arrête à la vague
 
   // la souris décale légèrement la caméra (parallaxe), avec un lissage
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -86,12 +105,44 @@ export function createScene(canvas: HTMLCanvasElement) {
       // réglages par scène : la houle se voit plus loin, la vague a des particules plus fines
       const sea = s < 1 ? 1 : k === 1 ? 1 - f : 0;
       const wave = k === 1 ? f : k === 2 ? 1 - f : 0;
-      u.uFar.value = lerp(24, 44, sea);
-      u.uSize.value = lerp(0.045, 0.028, wave);
+      const bayIn = k === 2 ? smoothstep(0.15, 0.85, s - k) : 0; // arrivée dans la baie
+      u.uFar.value = lerp(lerp(24, 44, sea), 150, bayIn);
+      u.uSize.value = lerp(lerp(0.045, 0.028, wave), 0.1, bayIn);
+      camera.fov = lerp(55, 36, bayIn);
+      // grand écran : baie décalée à droite (formulaire à gauche) ; mobile : baie remontée (formulaire en bas)
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const shiftX = w > 900 ? bayIn * 0.17 : 0;
+      const shiftY = w <= 760 ? bayIn * 0.34 : 0;
+      if (shiftX > 0 || shiftY > 0) camera.setViewOffset(w, h, -w * shiftX, h * shiftY, w, h);
+      else camera.clearViewOffset();
+      // écran en portrait : champ élargi pour garder l'océan, la vague et la Rhune dans le cadre
+      if (camera.aspect < 1) {
+        const widen = Math.min(1.9, 1.15 / camera.aspect);
+        camera.fov = (2 * Math.atan(Math.tan((camera.fov * Math.PI) / 360) * widen) * 180) / Math.PI;
+      }
+      camera.updateProjectionMatrix();
+      // dans la baie, la caméra dérive lentement
+      camera.position.x += Math.sin(time * 0.13) * 0.9 * bayIn;
+      camera.position.y += Math.sin(time * 0.21) * 0.1 * bayIn;
+      camera.position.z -= (Math.sin(time * 0.09) * 0.5 + 0.5) * 1.5 * bayIn;
       renderer.render(scene, camera);
+
+      // le point sur Ciboure suit la caméra ; il n'apparaît qu'à l'arrivée dans la baie
+      const shown = smoothstep(0.6, 1, bayIn);
+      pinEl.style.opacity = String(shown);
+      if (shown > 0) {
+        pin.a.copy(pin.top).project(camera);
+        pin.b.copy(pin.ground).project(camera);
+        const x = (pin.a.x * 0.5 + 0.5) * w;
+        const y = (-pin.a.y * 0.5 + 0.5) * h;
+        pinEl.style.transform = `translate(${x}px, ${y}px)`;
+        pinLine.style.height = `${Math.max(0, (-pin.b.y * 0.5 + 0.5) * h - y)}px`;
+      }
     },
     resize,
     dispose() {
+      disposed = true;
       removeEventListener("mousemove", onMouseMove);
       removeEventListener("resize", resize);
       canvas.removeEventListener("webglcontextlost", onLost);

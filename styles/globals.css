@@ -560,6 +560,78 @@
     background: linear-gradient(to bottom, transparent 30%, #0d1a3d 58%, theme("colors.brand") 84%, #7fa0e8 100%);
   }
 
+  /* point lumineux sur Ciboure, placé à chaque image par le décor (voir Scene/createScene) */
+  .location-pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .location-pin i {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 0 10px 3px #cfe0ff,
+      0 0 28px 10px #2b4ea2aa;
+  }
+
+  /* onde qui s'échappe du point */
+  .location-pin i::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px solid #cfe0ff;
+    border-radius: 50%;
+    animation: ping 2.4s ease-out infinite;
+  }
+
+  .pin-line {
+    position: absolute;
+    left: -0.5px;
+    top: 0;
+    width: 1px;
+    background: linear-gradient(#ffffffcc, #ffffff00);
+  }
+
+  .location-pin p {
+    position: absolute;
+    left: 16px;
+    top: -34px;
+    white-space: nowrap;
+  }
+
+  .location-pin b {
+    display: block;
+    font-family: theme("fontFamily.hand");
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .location-pin small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #cfe0ffcc;
+  }
+
+  @media (max-width: 760px) {
+    .location-pin b {
+      font-size: 17px;
+    }
+
+    .location-pin small {
+      font-size: 10px;
+    }
+  }
+
   /* photo détourée en cercle doux, fondue dans le fond */
   .portrait {
     display: block;
@@ -599,6 +671,17 @@
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes ping {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
   }
 }
 
