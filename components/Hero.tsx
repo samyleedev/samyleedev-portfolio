@@ -76,7 +76,7 @@ export default function Hero() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative flex h-[100svh] flex-col items-center justify-center px-6 pb-[9vh] text-center max-[760px]:px-5 max-[760px]:pb-[8vh]"
+      className="relative flex h-[100svh] flex-col overflow-hidden items-center justify-center px-6 pb-[9vh] text-center max-[760px]:px-5 max-[760px]:pb-[8vh]"
     >
       <p className="float-note left-[9%] top-[24%]">Architecture &amp; tests ↘</p>
       <p className="float-note right-[9%] top-[52%] [animation-delay:1.2s]">↙ code fiable &amp; maintenable</p>

@@ -137,3 +137,9 @@ export const roles = [
   { title: "front-end.", holdMs: 1600, main: false },
   { title: "back-end.", holdMs: 1600, main: false },
 ];
+
+export const facets = [
+  { title: "Toute la chaîne", text: "du recueil du besoin à la mise en production" },
+  { title: "Tous les étages", text: "interface, API, données, infrastructure" },
+  { title: "Tous les terrains", text: "produits, outils internes, automatisation, intégration d'IA" },
+];

@@ -1,10 +1,14 @@
 import Head from "next/head";
 import { projects, technologies } from "../utils/data";
+import About from "../components/About";
 import ContactForm from "../components/ContactForm";
 import Hero from "../components/Hero";
 import Nav from "../components/Nav";
+import { useReveal } from "../hooks/useReveal";
 
 export default function Home() {
+  useReveal();
+
   return (
     <div className="dark">
       <Head>
@@ -19,102 +23,7 @@ export default function Home() {
       <main>
         <Nav />
         <Hero />
-        <section
-          id="whoami"
-          className="px-5 lg:px-10 pt-10 pb-10 h-auto  flex flex-col"
-        >
-          <div className="flex items-center">
-            <h2 className="text-teal-600 dark:text-yellow-400 text-5xl text-bold mb-5">
-              Qui suis-je ?
-            </h2>
-
-            <img
-              className="ml-5 rounded-full max-w-48 max-h-48"
-              src="../PSX_20200309_185130.jpg"
-              alt="Photo de moi"
-            />
-          </div>
-
-          <div className="flex flex-col h-auto">
-            <div className="flex flex-col md:flex-row lg:flex-row h-auto">
-              <div className="p-3 flex-1 ">
-                <p className="text-slate-800 dark:text-slate-50 text-xl mb-5 border-l-2 pl-5">
-                  <span className="text-6xl">S</span>
-                  alut à toi cher visiteur ! Je m&apos;appelle Samy-Lee LEVY,
-                  j&apos;habite à <strong className="font-bold">Nantes</strong>,
-                  et je suis <strong>développeur web fullstack</strong> !
-                  Principalement attiré par l&apos;environnement{" "}
-                  <strong className="font-bold">Javascript & Typescript</strong>{" "}
-                  , que ce soit côté front-end (
-                  <strong className="font-bold">React.js</strong>,{" "}
-                  <strong className="font-bold">Next.js</strong>) ou back-end (
-                  <strong className="font-bold">Node.js</strong>,{" "}
-                  <strong className="font-bold">Nest.js</strong>), je peux aussi
-                  travailler avec d&apos;autres langages/frameworks/outils (PHP,
-                  Symfony, Wordpress ...).
-                  <br /> Et oui ... c&apos;est la solution qui s&apos;adapte au
-                  besoin et non l&apos;inverse ! 😉 <br />
-                  Titulaire du titre professionnel{" "}
-                  <span className="font-bold">Développeur Web & Mobile</span> et
-                  de celui de{" "}
-                  <span className="font-bold">
-                    Concepteur Développeur d&apos;Applications
-                  </span>{" "}
-                  , je me ferai un plaisir de participer à la construction de
-                  l&apos;application de vos rêves de sa conception à son
-                  déploiement.
-                </p>
-              </div>
-              <div className="flex flex-col p-3 justify-center flex-1 pt-10">
-                <div className="flex-1 space-y-3">
-                  <div className="flex flex-row justify-center items-center">
-                    <p className="w-28 text-slate-800 dark:text-slate-50 bold mr-2">
-                      Curieux
-                    </p>
-                    <div className="relative w-full h-9 rounded-full bg-gray-300 overflow-hidden shadow-md shadow-slate-800 border-gray-300 border">
-                      <div className="absolute top-0 -left-1 h-full w-[90%]  bg-blue-700 rounded-full "></div>
-                    </div>
-                  </div>
-                  <div className="flex flex-row justify-center items-center">
-                    <p className="w-28 text-slate-800 dark:text-slate-50 bold mr-2">
-                      Sympathique
-                    </p>
-                    <div className="relative w-full h-9 rounded-full bg-gray-300 overflow-hidden shadow-md shadow-slate-800 border-gray-300 border">
-                      <div className="absolute top-0 -left-1 h-full w-[80%]  bg-red-700 rounded-full "></div>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row justify-center items-center">
-                    <p className="w-28 text-slate-800 dark:text-slate-50 bold mr-2">
-                      Coopératif
-                    </p>
-                    <div className="relative w-full h-9 rounded-full bg-gray-300 overflow-hidden shadow-md shadow-slate-800 border-gray-300 border">
-                      <div className="absolute top-0 -left-1 h-full w-[82%]  bg-green-700 rounded-full"></div>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row justify-center items-center">
-                    <p className="w-28 text-slate-800 dark:text-slate-50 bold mr-2">
-                      Adaptable
-                    </p>
-                    <div className="relative w-full h-9 rounded-full bg-gray-300 overflow-hidden shadow-md shadow-slate-800 border-gray-300 border">
-                      <div className="absolute top-0 -left-1 h-full w-[85%]  bg-yellow-500 rounded-full"></div>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row justify-center items-center">
-                    <p className="w-28 text-slate-800 dark:text-slate-50 bold mr-2">
-                      Anglophone
-                    </p>
-                    <div className="relative w-full h-9 rounded-full bg-gray-300 overflow-hidden shadow-md shadow-slate-800 border-gray-300 border">
-                      <div className="absolute top-0 -left-1 h-full w-[80%]  bg-pink-500 rounded-full"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <About />
         <div className="hidden md:flex lg:flex  flex-row w-screen h-40 bg-slate-200 overflow-hidden">
           {technologies.map(({ title, logo }) => (
             <div
