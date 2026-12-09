@@ -1,9 +1,29 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { ValidationError } from "yup";
 import { contactSchema, type ContactInput } from "../../lib/contactSchema";
+import { createRateLimit } from "../../lib/rateLimit";
 
 // un message de contact tient largement dans 10 ko : au-delà, Next.js refuse la requête
 export const config = { api: { bodyParser: { sizeLimit: "10kb" } } };
+
+const allowSend = createRateLimit(5, 60 * 60 * 1000); // 5 messages par heure et par adresse IP
+
+// derrière l'hébergeur, l'adresse du visiteur est la première de x-forwarded-for
+function clientIp(req: NextApiRequest) {
+  const forwarded = req.headers["x-forwarded-for"];
+  const first = (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(",")[0].trim();
+  return first || req.socket.remoteAddress || "unknown";
+}
+
+// demande à Cloudflare si le jeton Turnstile du navigateur est valide
+async function verifyTurnstile(token: string, ip: string) {
+  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    body: new URLSearchParams({ secret: process.env.TURNSTILE_SECRET_KEY ?? "", response: token, remoteip: ip }),
+  });
+  const data = (await res.json()) as { success?: boolean };
+  return data.success === true;
+}
 
 async function sendEmail(input: ContactInput) {
   void input; // branché sur EmailJS à l'étape suivante
@@ -18,6 +38,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const body = req.body ?? {};
   // pot de miel : un champ caché que seuls les robots remplissent. On fait comme si tout allait bien.
   if (body.website) return res.status(200).json({ ok: true });
+
+  const ip = clientIp(req);
+  if (!allowSend(ip)) return res.status(429).json({ error: "rate_limit" });
+  if (typeof body.token !== "string" || !body.token || !(await verifyTurnstile(body.token, ip))) {
+    return res.status(403).json({ error: "captcha" });
+  }
 
   let input: ContactInput;
   try {
