@@ -160,6 +160,8 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
   resize();
 
   return {
+    /** shaders compilés en arrière-plan : le premier rendu ne bloque plus la page */
+    ready: renderer.compileAsync(scene, camera),
     /** progress : défilement de la page, de 0 à 1 ; time : secondes écoulées */
     update(progress: number, time: number) {
       if (lost) return;

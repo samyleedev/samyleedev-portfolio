@@ -19,7 +19,7 @@ export default function Scene() {
     let disposed = false;
     let cleanup = () => {};
 
-    import("./createScene").then(({ createScene, smoothstep }) => {
+    import("./createScene").then(async ({ createScene, smoothstep }) => {
       if (disposed) return;
       let scene: ReturnType<typeof createScene>;
       try {
@@ -27,6 +27,9 @@ export default function Scene() {
       } catch {
         return;
       }
+      cleanup = () => scene.dispose();
+      await scene.ready;
+      if (disposed) return;
       // le dégradé bleu s'estompe en quittant l'accueil
       const fadeGlow = (p: number) => (glowRef.current!.style.opacity = String(1 - smoothstep(0, 0.35, p) * 0.85));
 
