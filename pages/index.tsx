@@ -11,6 +11,7 @@ import Projects from "../components/Projects";
 import Scene from "../components/Scene";
 import Skills from "../components/Skills";
 import { useReveal } from "../hooks/useReveal";
+import { SITE_URL } from "../lib/seo";
 
 export default function Home() {
   useReveal();
@@ -23,6 +24,8 @@ export default function Home() {
           name="description"
           content="Je conçois des applications solides, du besoin au déploiement. L'IA accélère mon travail, le génie logiciel le rend fiable."
         />
+        <meta name="viewport" content="width=device-width, initial-scale=1" key="viewport" />
+        <link rel="canonical" href={SITE_URL} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
       </Head>
