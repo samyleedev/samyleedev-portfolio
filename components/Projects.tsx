@@ -6,14 +6,14 @@ export default function Projects() {
     <section id="projects" className="section">
       <h2 className="section-title reveal">Mes projets</h2>
       <div className="mt-7 grid grid-cols-2 gap-3.5 max-[760px]:grid-cols-1 max-[760px]:gap-3">
-        {projects.map(({ title, description, tags, image, url, github, wide }) => (
+        {projects.map(({ title, description, tags, image, alt, url, github, wide }) => (
           <article
             key={title}
             className={`card reveal overflow-hidden ${wide ? "col-span-2 grid grid-cols-[1.2fr_1fr] max-[760px]:col-span-1 max-[760px]:grid-cols-1" : ""}`}
           >
             <Image
               src={image}
-              alt={`Aperçu de ${title}`}
+              alt={alt}
               sizes="(max-width: 760px) 100vw, 520px"
               className={`w-full object-cover object-top max-[760px]:h-[180px] ${wide ? "h-full min-h-[180px]" : "h-[130px]"}`}
             />

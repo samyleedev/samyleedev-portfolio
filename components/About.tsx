@@ -19,7 +19,7 @@ export default function About() {
       <div className="grid grid-cols-[300px_1fr] items-center gap-14 max-[760px]:grid-cols-1 max-[760px]:gap-7">
         <div ref={photoRef} className="relative will-change-transform max-[760px]:mx-auto max-[760px]:max-w-[220px]">
           <div className="reveal">
-            <Image src={photo} alt="Samy-Lee Levy" sizes="(max-width: 760px) 220px, 300px" className="portrait" priority={false} />
+            <Image src={photo} alt="Samy-Lee Levy, développeur fullstack au Pays basque" sizes="(max-width: 760px) 220px, 300px" className="portrait" priority={false} />
             <span className="photo-note">c&apos;est moi ↙</span>
           </div>
         </div>
@@ -35,6 +35,11 @@ export default function About() {
             Ce qui me définit, c&apos;est la <b>polyvalence</b>. Changer de langage, de framework ou de domaine ne me
             freine pas : les outils passent, les fondamentaux restent. C&apos;est la solution qui s&apos;adapte au besoin,
             pas l&apos;inverse.
+          </p>
+          <p className="lead reveal mt-3.5">
+            Basé à Ciboure, je travaille partout au <b>Pays basque</b>, d&apos;Hendaye à Bayonne en passant par
+            Saint-Jean-de-Luz, Biarritz et Anglet, ou en télétravail. Disponible dès maintenant pour un <b>CDI</b>, et
+            ouvert aux <b>missions freelance</b> en parallèle.
           </p>
           <ul className="mt-7 border-t border-line">
             {facets.map(({ title, text }) => (

@@ -16,6 +16,7 @@ export const projects: {
   description: string;
   tags: string[];
   image: StaticImageData;
+  alt: string; // ce que montre la capture, pour les lecteurs d'écran et les moteurs
   url: string;
   github?: string;
   wide?: boolean;
@@ -25,6 +26,7 @@ export const projects: {
     description: "Site vitrine multilingue pour un studio d'architecture à Madagascar, livré clé en main.",
     tags: ["WordPress", "Multilingue", "SEO"],
     image: studioRary,
+    alt: "Page d'accueil du site Studio Rary : logo, menu et coucher de soleil sur une baie, sous le titre « Studio d'architecture & design d'intérieur »",
     url: "https://studiorary.com/",
     wide: true,
   },
@@ -33,6 +35,7 @@ export const projects: {
     description: "Une todo-list enrichie d'une matrice d'Eisenhower.",
     tags: ["React", "Redux Toolkit", "Tailwind"],
     image: eisenhowerTodo,
+    alt: "Application Eisenhower Todo : ajout d'une tâche avec curseurs d'importance et d'urgence, et liste de tâches notées sur 10",
     url: "https://todo-app-samyleedev.vercel.app/",
     github: "https://github.com/samyleedev/todo-app",
   },
@@ -41,6 +44,7 @@ export const projects: {
     description: "Un petit quiz de géographie, sans droit à l'erreur.",
     tags: ["React", "Sass", "API"],
     image: countriesQuiz,
+    alt: "Country Quiz : question « Ottawa is the capital of » avec quatre réponses, la bonne en vert et la mauvaise en rouge",
     url: "https://country-quiz-master-devchallenges.vercel.app/",
     github: "https://github.com/samyleedev/country-quiz-master-devchallenges",
   },
