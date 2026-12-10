@@ -84,9 +84,10 @@ export default function Hero() {
       <p className="mb-1.5 font-hand text-[21px] text-muted max-[760px]:text-[19px]">Enchanté, moi c&apos;est Samy-Lee</p>
 
       <h1
-        aria-label="Samy-Lee, développeur fullstack"
         className="mb-[22px] text-[76px] font-bold leading-[0.92] tracking-[-0.055em] max-[760px]:mb-[18px] max-[760px]:text-[clamp(46px,13.5vw,76px)]"
       >
+        {/* texte réel servi aux moteurs et aux lecteurs d'écran ; la machine à écrire n'est qu'un affichage */}
+        <span className="sr-only">Samy-Lee, développeur fullstack au Pays basque</span>
         <span ref={(el) => void (lineRefs.current[0] = el)} aria-hidden className="block min-h-[0.95em] will-change-transform">
           {title1}
           {!typingLine2 && caret}
@@ -100,9 +101,14 @@ export default function Hero() {
         </span>
       </h1>
 
-      <p className="mx-auto mb-7 max-w-[440px] leading-relaxed text-muted max-[760px]:max-w-[34ch] max-[760px]:text-[15.5px]">
+      <p className="mx-auto mb-5 max-w-[440px] leading-relaxed text-muted max-[760px]:max-w-[34ch] max-[760px]:text-[15.5px]">
         Je conçois des applications solides, du besoin au déploiement. L&apos;IA accélère mon travail, le génie logiciel le
         rend fiable.
+      </p>
+
+      <p className="mb-7 inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-[13px] text-muted">
+        <span aria-hidden className="size-1.5 rounded-full bg-acc" />
+        Pays basque · Disponible en CDI &amp; freelance
       </p>
 
       <a href="#contact" className="glow-button">
