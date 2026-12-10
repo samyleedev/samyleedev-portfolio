@@ -11,7 +11,7 @@ import Projects from "../components/Projects";
 import Scene from "../components/Scene";
 import Skills from "../components/Skills";
 import { useReveal } from "../hooks/useReveal";
-import { SITE_URL, seoDescription, seoTitle } from "../lib/seo";
+import { SITE_URL, personJsonLd, seoDescription, seoTitle, serializeJsonLd } from "../lib/seo";
 
 export default function Home() {
   useReveal();
@@ -27,6 +27,8 @@ export default function Home() {
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
       </Head>
 
+      {/* bloc de données (non exécuté) : la CSP ne le bloque pas */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd()) }} />
       <Scene />
       <main>
         <Nav />

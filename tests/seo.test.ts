@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { SITE_URL, seoDescription, seoTitle } from "../lib/seo";
+import { SITE_URL, personJsonLd, seoDescription, seoTitle, serializeJsonLd } from "../lib/seo";
+import { socials } from "../utils/data";
 
 describe("seo", () => {
   it("uses the canonical www URL with trailing slash", () => {
@@ -15,5 +16,38 @@ describe("seo", () => {
     for (const word of ["Pays basque", "CDI", "télétravail", "freelance", "NestJS", "Python", "FastAPI", "PHP", "PostgreSQL"]) {
       expect(seoDescription).toContain(word);
     }
+  });
+
+  it("serializes JSON-LD without any raw < so it cannot close the script tag", () => {
+    const data = { a: "</script><script>alert(1)</script>" };
+    const json = serializeJsonLd(data);
+    expect(json).not.toContain("<");
+    expect(JSON.parse(json)).toEqual(data);
+  });
+
+  describe("personJsonLd", () => {
+    const graph = personJsonLd()["@graph"] as Record<string, unknown>[];
+    const byType = (type: string) => graph.find((node) => node["@type"] === type)!;
+    const person = byType("Person");
+
+    it("describes the person with name, photo, profiles and work area", () => {
+      expect(person).toMatchObject({
+        "@id": `${SITE_URL}#person`,
+        name: "Samy-Lee Levy",
+        alternateName: "SamyLeeDev",
+        jobTitle: "Développeur fullstack",
+        url: SITE_URL,
+        image: `${SITE_URL}images/samy.png`,
+        sameAs: [socials.github, socials.linkedin],
+      });
+      const places = (person.workLocation as { name: string }[]).map((place) => place.name);
+      expect(places).toEqual(["Pays basque", "Ciboure", "Saint-Jean-de-Luz", "Biarritz", "Bayonne", "Anglet", "Hendaye"]);
+      expect(person.knowsAbout).toEqual(expect.arrayContaining(["NestJS", "PostgreSQL", "FastAPI"]));
+    });
+
+    it("links the profile page and the website to the person", () => {
+      expect(byType("ProfilePage")).toMatchObject({ mainEntity: { "@id": person["@id"] }, isPartOf: { "@id": `${SITE_URL}#website` } });
+      expect(byType("WebSite")).toMatchObject({ "@id": `${SITE_URL}#website`, url: SITE_URL });
+    });
   });
 });
