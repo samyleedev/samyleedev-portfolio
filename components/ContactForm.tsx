@@ -1,6 +1,7 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import { type BaseSyntheticEvent, useState } from "react";
+import { type BaseSyntheticEvent, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useNearViewport } from "../hooks/useNearViewport";
 import { contactSchema, type ContactInput } from "../lib/contactSchema";
 import Turnstile from "./Turnstile";
 
@@ -16,6 +17,10 @@ export default function ContactForm() {
   const [token, setToken] = useState<string | null>(null);
   const [resetKey, setResetKey] = useState(0);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  // Turnstile (~1,9 Mo) n'est chargé qu'à l'approche du formulaire ou au premier focus dedans
+  const formRef = useRef<HTMLFormElement>(null);
+  const near = useNearViewport(formRef);
+  const [focused, setFocused] = useState(false);
   const {
     register,
     handleSubmit,
@@ -51,7 +56,13 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 grid gap-2.5">
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit(onSubmit)}
+      onFocus={() => setFocused(true)}
+      noValidate
+      className="mt-6 grid gap-2.5"
+    >
       <input
         {...register("name")}
         aria-label="Nom"
@@ -98,11 +109,13 @@ export default function ContactForm() {
         aria-hidden
         className="absolute -left-[9999px] size-px"
       />
-      <Turnstile
-        onToken={setToken}
-        resetKey={resetKey}
-        onError={() => setStatus({ ok: false, text: CAPTCHA_DOWN })}
-      />
+      {(near || focused) && (
+        <Turnstile
+          onToken={setToken}
+          resetKey={resetKey}
+          onError={() => setStatus({ ok: false, text: CAPTCHA_DOWN })}
+        />
+      )}
 
       <button type="submit" disabled={!token || isSubmitting} className="glow-button justify-self-start disabled:opacity-50">
         <i aria-hidden />
