@@ -50,6 +50,15 @@ export function createScene(canvas: HTMLCanvasElement, pinEl: HTMLElement) {
     antialias: false,
     alpha: true,
   });
+  // sans carte graphique, WebGL est émulé par le processeur : chaque image bloquerait la page
+  const gl = renderer.getContext();
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const gpu = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  if (/swiftshader|llvmpipe|software/i.test(gpu)) {
+    renderer.dispose();
+    renderer.forceContextLoss();
+    throw new Error(`WebGL logiciel : ${gpu}`);
+  }
   renderer.setPixelRatio(
     Math.min(devicePixelRatio, innerWidth < 760 ? 1.5 : 2),
   ); // mobile : moins de pixels à calculer
