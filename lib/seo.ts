@@ -6,6 +6,9 @@ export const SITE_URL = "https://www.samyleedev.fr/";
 
 export const seoTitle = "Samy-Lee Levy · Développeur fullstack Pays basque";
 
+// image de partage (LinkedIn, messageries), 1200×630
+export const OG_IMAGE = `${SITE_URL}og.png`;
+
 export const seoDescription =
   "Développeur fullstack au Pays basque (Ciboure), disponible en CDI sur place ou en télétravail, et pour des missions freelance. NestJS, Node.js, Python, FastAPI, PHP, SQL, PostgreSQL, TypeScript, React, Next.js.";
 

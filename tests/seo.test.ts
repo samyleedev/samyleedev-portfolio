@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SITE_URL, personJsonLd, seoDescription, seoTitle, serializeJsonLd } from "../lib/seo";
+import { OG_IMAGE, SITE_URL, personJsonLd, seoDescription, seoTitle, serializeJsonLd } from "../lib/seo";
 import { socials } from "../utils/data";
 
 describe("seo", () => {
@@ -16,6 +16,10 @@ describe("seo", () => {
     for (const word of ["Pays basque", "CDI", "télétravail", "freelance", "NestJS", "Python", "FastAPI", "PHP", "PostgreSQL"]) {
       expect(seoDescription).toContain(word);
     }
+  });
+
+  it("serves the share image from the canonical domain", () => {
+    expect(OG_IMAGE).toBe("https://www.samyleedev.fr/og.png");
   });
 
   it("serializes JSON-LD without any raw < so it cannot close the script tag", () => {
