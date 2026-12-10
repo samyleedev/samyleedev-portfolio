@@ -302,6 +302,10 @@
       transform 0.5s;
   }
 
+  .title-spec::before {
+    content: "ma spécialité ↖";
+  }
+
   .title-spec.on {
     opacity: 1;
     transform: rotate(-4deg);

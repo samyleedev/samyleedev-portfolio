@@ -96,7 +96,8 @@ export default function Hero() {
           <span className="relative inline-block">
             <b className={current.main ? "title-shine" : "title-outline"}>{title2}</b>
             {typingLine2 && caret}
-            <em className={`title-spec ${showSpec || (reduced && current.main) ? "on" : ""}`}>ma spécialité ↖</em>
+            {/* texte de l'annotation dans le CSS : décoratif, il ne doit pas compter dans le titre lu par Google */}
+            <em className={`title-spec ${showSpec || (reduced && current.main) ? "on" : ""}`} />
           </span>
         </span>
       </h1>
