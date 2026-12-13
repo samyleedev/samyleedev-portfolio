@@ -2,7 +2,7 @@ import type { Messages } from ".";
 
 export const en = {
   nav: {
-    links: { whoami: "About me", conviction: "Conviction", skills: "Skills", projects: "Projects" },
+    links: { whoami: "About me", conviction: "Approach", skills: "Skills", projects: "Projects" },
     contact: "Contact",
     contactCta: "Contact me",
     backToTop: "Back to top",
@@ -21,7 +21,7 @@ export const en = {
     spec: "my specialty ↖",
     intro:
       "I build solid applications, from requirements to deployment. AI speeds up my work, software engineering makes it reliable.",
-    badge: "Basque Country · Open to full-time & freelance",
+    badge: "Basque Country · Open to permanent & freelance roles",
     cta: "Contact me",
     scroll: "↓ scroll",
   },
@@ -34,7 +34,7 @@ export const en = {
       [
         "As a ",
         { b: "fullstack" },
-        " developer, I work across the whole life of a piece of software: understanding the need, designing the architecture, building, shipping, then evolving it, always with the end user in mind. I hold two French professional qualifications, in ",
+        " developer, I work across the entire software lifecycle: understanding the need, designing the architecture, building, shipping, then evolving it, always keeping the end user in mind. I hold two state-recognised French qualifications, in ",
         { b: "software development" },
         " and ",
         { b: "application design" },
@@ -43,26 +43,26 @@ export const en = {
       [
         "What defines me is ",
         { b: "versatility" },
-        ". Switching languages, frameworks or domains doesn't slow me down: tools come and go, fundamentals stay. The solution adapts to the need, not the other way around.",
+        ". Switching languages, frameworks or domains doesn't slow me down: tools come and go, fundamentals remain. The solution should fit the need, not the other way around.",
       ],
       [
-        "Based in Ciboure, I work across the ",
+        "Based in Ciboure, I work anywhere in the ",
         { b: "Basque Country" },
         ", from Hendaye to Bayonne via Saint-Jean-de-Luz, Biarritz and Anglet, or remotely. Available now for a ",
         { b: "permanent position" },
         ", and open to ",
         { b: "freelance projects" },
-        " alongside.",
+        " on the side.",
       ],
     ],
     facets: [
-      { title: "The whole chain", text: "from gathering requirements to production" },
+      { title: "End to end", text: "from gathering requirements to going live" },
       { title: "Every layer", text: "interface, API, data, infrastructure" },
-      { title: "Every field", text: "products, internal tools, automation, AI integration" },
+      { title: "Every kind of project", text: "products, internal tools, automation, AI integration" },
     ],
   },
   conviction: {
-    kicker: "My conviction",
+    kicker: "What I believe",
     titleLine1: "AI writes fast.",
     titleLine2: "Software engineering gets it right.",
     lead: [
@@ -79,28 +79,28 @@ export const en = {
       },
       {
         title: "Verify",
-        text: "Tests, strict typing, code review. Every generated line is reviewed as if I had written it myself.",
+        text: "Tests, strict typing, code review. I review every generated line as if I had written it myself.",
       },
       {
         title: "Master the fundamentals",
         text: "Algorithms, databases, networks, systems. The basics that let you judge a solution, not just get one.",
       },
       {
-        title: "Start from the need",
-        text: "Understand what the user expects before choosing a solution. Technology is a means, not an end.",
+        title: "Start from user needs",
+        text: "Understand what users expect before picking a solution. Technology is a means, not an end.",
       },
     ],
   },
   skills: {
     kicker: "Toolbox",
     titleLine1: "A wide range of tools,",
-    titleLine2: "chosen for the need.",
+    titleLine2: "picked to fit the job.",
     categories: { front: "Front-end", back: "Back-end", data: "Data", tools: "Tools & AI" },
   },
   keywords: {
     label: "My priorities",
     rows: [
-      ["Architecture", "Needs", "Tests", "Experience", "Clean code", "Reliability", "Security", "Type safety"],
+      ["Architecture", "User needs", "Tests", "Experience", "Clean code", "Reliability", "Security", "Type safety"],
       ["Algorithms", "Simplicity", "Design patterns", "Code review", "Iteration", "CI/CD", "Performance"],
     ],
   },
@@ -111,7 +111,7 @@ export const en = {
   },
   contact: {
     title: "Shall we talk?",
-    lead: "Interested in my profile? Write to me, I reply quickly.",
+    lead: "Interested in my profile? Drop me a line, I reply quickly.",
   },
   form: {
     name: "Name",
@@ -122,7 +122,7 @@ export const en = {
     sending: "Sending…",
     sent: "Thank you, your message has been sent.",
     sendFailed: "Your message couldn't be sent, please try again.",
-    captchaDown: "The anti-bot check is unavailable: reload the page or disable your blocker.",
+    captchaDown: "The anti-bot check is unavailable: reload the page or disable your ad blocker.",
     failures: { 403: "Verification expired, please try again.", 429: "Too many messages, please try again later." },
     errors: {
       required: "This field is required.",
@@ -137,7 +137,7 @@ export const en = {
     title: "Samy-Lee Levy · Fullstack developer, Basque Country",
     description:
       "Fullstack developer in the French Basque Country (Ciboure), available for a permanent position on site or remote, and for freelance projects. NestJS, Node.js, Python, FastAPI, PHP, SQL, PostgreSQL, TypeScript, React, Next.js.",
-    ogImageAlt: "Samy-Lee, fullstack developer in the Basque Country, open to full-time and freelance work",
+    ogImageAlt: "Samy-Lee, fullstack developer in the Basque Country, open to permanent and freelance roles",
     ogLocale: "en_US",
   },
 } satisfies Messages;
