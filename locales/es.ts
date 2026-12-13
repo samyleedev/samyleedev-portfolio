@@ -109,4 +109,28 @@ export const es = {
     soonTitle: "Próximamente",
     soonText: "Estoy preparando una selección de proyectos. ¡Vuelva pronto!",
   },
+  contact: {
+    title: "¿Hablamos?",
+    lead: "¿Le interesa mi perfil? Escríbame, respondo rápido.",
+  },
+  form: {
+    name: "Nombre",
+    email: "Email",
+    message: "Su mensaje",
+    messagePlaceholder: "Su mensaje…",
+    send: "Enviar",
+    sending: "Enviando…",
+    sent: "Gracias, su mensaje se ha enviado.",
+    sendFailed: "No se ha podido enviar el mensaje, inténtelo de nuevo.",
+    captchaDown: "La verificación antibots no está disponible: recargue la página o desactive el bloqueador.",
+    failures: { 403: "La verificación ha caducado, inténtelo de nuevo.", 429: "Demasiados envíos, inténtelo más tarde." },
+    errors: {
+      required: "Este campo es obligatorio.",
+      nameTooLong: "100 caracteres como máximo.",
+      emailInvalid: "La dirección de email no es válida.",
+      emailTooLong: "Dirección demasiado larga.",
+      messageTooShort: "Su mensaje es un poco corto (10 caracteres como mínimo).",
+      messageTooLong: "4000 caracteres como máximo.",
+    },
+  },
 } satisfies Messages;

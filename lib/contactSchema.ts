@@ -1,17 +1,20 @@
 import * as yup from "yup";
 
-const required = "Ce champ est requis.";
+// Les erreurs sont des clés, traduites par le formulaire dans la langue de la page (locales/, form.errors).
+export type ContactErrorKey = "required" | "nameTooLong" | "emailInvalid" | "emailTooLong" | "messageTooShort" | "messageTooLong";
+
+const error = (key: ContactErrorKey) => key;
 
 // Règles du formulaire de contact, partagées par le navigateur et le serveur.
 export const contactSchema = yup.object({
-  name: yup.string().trim().required(required).max(100, "100 caractères maximum."),
-  email: yup.string().trim().required(required).email("L'adresse email est invalide.").max(254, "Adresse trop longue."),
+  name: yup.string().trim().required(error("required")).max(100, error("nameTooLong")),
+  email: yup.string().trim().required(error("required")).email(error("emailInvalid")).max(254, error("emailTooLong")),
   message: yup
     .string()
     .trim()
-    .required(required)
-    .min(10, "Votre message est un peu court (10 caractères minimum).")
-    .max(4000, "4000 caractères maximum."),
+    .required(error("required"))
+    .min(10, error("messageTooShort"))
+    .max(4000, error("messageTooLong")),
 });
 
 export type ContactInput = yup.InferType<typeof contactSchema>;

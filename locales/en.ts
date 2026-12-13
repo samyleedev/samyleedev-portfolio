@@ -109,4 +109,28 @@ export const en = {
     soonTitle: "Coming soon",
     soonText: "I'm putting together a selection of projects. Check back soon!",
   },
+  contact: {
+    title: "Shall we talk?",
+    lead: "Interested in my profile? Write to me, I reply quickly.",
+  },
+  form: {
+    name: "Name",
+    email: "Email",
+    message: "Your message",
+    messagePlaceholder: "Your message…",
+    send: "Send",
+    sending: "Sending…",
+    sent: "Thank you, your message has been sent.",
+    sendFailed: "Your message couldn't be sent, please try again.",
+    captchaDown: "The anti-bot check is unavailable: reload the page or disable your blocker.",
+    failures: { 403: "Verification expired, please try again.", 429: "Too many messages, please try again later." },
+    errors: {
+      required: "This field is required.",
+      nameTooLong: "100 characters maximum.",
+      emailInvalid: "This email address is invalid.",
+      emailTooLong: "Address too long.",
+      messageTooShort: "Your message is a bit short (10 characters minimum).",
+      messageTooLong: "4000 characters maximum.",
+    },
+  },
 } satisfies Messages;

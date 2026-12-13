@@ -33,4 +33,14 @@ describe("contactSchema", () => {
     };
     expect(await invalidFields(tooLong)).toEqual(expect.arrayContaining(["name", "email", "message"]));
   });
+
+  it("uses error keys, not sentences", async () => {
+    try {
+      await contactSchema.validate({ name: " ", email: "x", message: "court" }, { abortEarly: false });
+      expect.unreachable();
+    } catch (e) {
+      const messages = (e as { inner: { message: string }[] }).inner.map((err) => err.message);
+      expect(messages.sort()).toEqual(["emailInvalid", "messageTooShort", "required"]);
+    }
+  });
 });

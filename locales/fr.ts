@@ -1,3 +1,5 @@
+import type { ContactErrorKey } from "../lib/contactSchema";
+
 // Textes du site en français : la référence. en.ts et es.ts doivent avoir exactement la même forme.
 export const fr = {
   nav: {
@@ -109,5 +111,30 @@ export const fr = {
     title: "Mes projets",
     soonTitle: "Bientôt ici",
     soonText: "Je prépare une sélection de projets. Revenez bientôt !",
+  },
+  contact: {
+    title: "On en parle ?",
+    lead: "Mon profil vous intéresse ? Écrivez-moi, je réponds vite.",
+  },
+  form: {
+    name: "Nom",
+    email: "Email",
+    message: "Votre message",
+    messagePlaceholder: "Votre message…",
+    send: "Envoyer",
+    sending: "Envoi…",
+    sent: "Merci, votre message est parti.",
+    sendFailed: "Le message n'a pas pu partir, réessayez.",
+    captchaDown: "La vérification anti-robot est indisponible : rechargez la page ou désactivez le bloqueur.",
+    // message affiché selon la réponse de /api/contact
+    failures: { 403: "Vérification expirée, réessayez.", 429: "Trop d'envois, réessayez plus tard." },
+    errors: {
+      required: "Ce champ est requis.",
+      nameTooLong: "100 caractères maximum.",
+      emailInvalid: "L'adresse email est invalide.",
+      emailTooLong: "Adresse trop longue.",
+      messageTooShort: "Votre message est un peu court (10 caractères minimum).",
+      messageTooLong: "4000 caractères maximum.",
+    } satisfies Record<ContactErrorKey, string>,
   },
 };

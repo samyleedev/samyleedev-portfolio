@@ -16,10 +16,11 @@ type Props = {
   onToken: (token: string | null) => void; // null quand le jeton expire ou échoue
   resetKey: number; // changer cette valeur redemande un jeton (un jeton ne sert qu'une fois)
   onError: () => void; // vérification impossible : script bloqué, clé absente, erreur Cloudflare
+  language: string; // langue des éventuels messages de Cloudflare (fr, en, es)
 };
 
 // Vérification anti-robot de Cloudflare, invisible sauf en cas de doute.
-export default function Turnstile({ onToken, resetKey, onError }: Props) {
+export default function Turnstile({ onToken, resetKey, onError, language }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const handleToken = useEffectEvent(onToken);
@@ -33,6 +34,7 @@ export default function Turnstile({ onToken, resetKey, onError }: Props) {
       sitekey,
       appearance: "interaction-only",
       theme: "dark",
+      language,
       callback: (token: string) => handleToken(token),
       "expired-callback": () => handleToken(null),
       "error-callback": () => {
@@ -41,7 +43,7 @@ export default function Turnstile({ onToken, resetKey, onError }: Props) {
       },
     });
     return () => window.turnstile?.remove(widgetId);
-  }, [ready, resetKey]);
+  }, [ready, resetKey, language]);
 
   return (
     <>

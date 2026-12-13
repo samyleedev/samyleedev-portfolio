@@ -68,7 +68,7 @@ describe("POST /api/contact", () => {
     const res = await call({ ...valid, email: "pas-un-email", message: "" });
     expect(res.statusCode).toBe(400);
     expect(res.body).toEqual({
-      errors: { email: "L'adresse email est invalide.", message: "Ce champ est requis." },
+      errors: { email: "emailInvalid", message: "required" },
     });
   });
 
@@ -148,6 +148,25 @@ describe("POST /api/contact", () => {
       },
     });
     vi.unstubAllEnvs();
+  });
+
+  // objet de l'email reçu, pour un envoi donné
+  async function subjectFor(body: object) {
+    await call({ ...valid, ...body });
+    return JSON.parse(fetchMock.mock.calls[1][1].body).template_params.subject;
+  }
+
+  it("tags the subject with the visitor's language", async () => {
+    expect(await subjectFor({ locale: "en" })).toBe("Message depuis le portfolio [EN]");
+    fetchMock.mockClear();
+    expect(await subjectFor({ locale: "es" })).toBe("Message depuis le portfolio [ES]");
+  });
+
+  it("keeps the plain subject for fr, missing or unknown locale", async () => {
+    for (const locale of ["fr", undefined, "xx", 42]) {
+      fetchMock.mockClear();
+      expect(await subjectFor({ locale })).toBe("Message depuis le portfolio");
+    }
   });
 
   it("returns 502 without details when EmailJS fails", async () => {

@@ -30,8 +30,13 @@ async function verifyTurnstile(token: string, ip: string) {
   }
 }
 
+// langue de la page d'où vient le message, pour savoir dans quelle langue répondre (rien pour le français)
+function languageTag(locale: unknown) {
+  return locale === "en" || locale === "es" ? ` [${locale.toUpperCase()}]` : "";
+}
+
 // envoie le message via l'API REST d'EmailJS, avec la clé privée qui ne quitte jamais le serveur
-async function sendEmail({ name, email, message }: ContactInput) {
+async function sendEmail({ name, email, message }: ContactInput, tag: string) {
   const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -40,7 +45,7 @@ async function sendEmail({ name, email, message }: ContactInput) {
       template_id: process.env.EMAILJS_TEMPLATE_ID,
       user_id: process.env.EMAILJS_PUBLIC_KEY,
       accessToken: process.env.EMAILJS_PRIVATE_KEY,
-      template_params: { name, email, message, subject: "Message depuis le portfolio", reply_to: email },
+      template_params: { name, email, message, subject: `Message depuis le portfolio${tag}`, reply_to: email },
     }),
   });
   if (!res.ok) throw new Error(`EmailJS ${res.status}: ${await res.text()}`);
@@ -73,7 +78,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    await sendEmail(input);
+    await sendEmail(input, languageTag(body.locale));
   } catch (e) {
     console.error(e); // le détail reste dans les journaux du serveur, jamais dans la réponse
     return res.status(502).json({ error: "send_failed" });

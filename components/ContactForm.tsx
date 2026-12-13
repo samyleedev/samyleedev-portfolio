@@ -1,19 +1,17 @@
 import { yupResolver } from "@hookform/resolvers/yup";
 import { type BaseSyntheticEvent, useRef, useState } from "react";
+import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
 import { useNearViewport } from "../hooks/useNearViewport";
-import { contactSchema, type ContactInput } from "../lib/contactSchema";
+import { useT } from "../hooks/useT";
+import { contactSchema, type ContactErrorKey, type ContactInput } from "../lib/contactSchema";
 import Turnstile from "./Turnstile";
 
-// message affiché selon la réponse de /api/contact
-const FAILURES: Record<number, string> = {
-  403: "Vérification expirée, réessayez.",
-  429: "Trop d'envois, réessayez plus tard.",
-};
-const SEND_FAILED = "Le message n'a pas pu partir, réessayez.";
-const CAPTCHA_DOWN = "La vérification anti-robot est indisponible : rechargez la page ou désactivez le bloqueur.";
-
 export default function ContactForm() {
+  const t = useT();
+  const { locale = "fr" } = useRouter();
+  // le schéma renvoie une clé ; une clé inconnue affiche quand même un message
+  const errorText = (key?: string) => key && (t.form.errors[key as ContactErrorKey] ?? t.form.errors.required);
   const [token, setToken] = useState<string | null>(null);
   const [resetKey, setResetKey] = useState(0);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
@@ -36,19 +34,19 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, website, token }),
+        body: JSON.stringify({ ...data, website, token, locale }),
       });
       if (res.ok) {
         reset();
-        setStatus({ ok: true, text: "Merci, votre message est parti." });
+        setStatus({ ok: true, text: t.form.sent });
       } else if (res.status === 400) {
         const { errors } = (await res.json()) as { errors: Partial<Record<keyof ContactInput, string>> };
         for (const [field, message] of Object.entries(errors)) setError(field as keyof ContactInput, { message });
       } else {
-        setStatus({ ok: false, text: FAILURES[res.status] ?? SEND_FAILED });
+        setStatus({ ok: false, text: t.form.failures[res.status as 403 | 429] ?? t.form.sendFailed });
       }
     } catch {
-      setStatus({ ok: false, text: SEND_FAILED }); // réseau coupé : le texte reste dans le formulaire
+      setStatus({ ok: false, text: t.form.sendFailed }); // réseau coupé : le texte reste dans le formulaire
     } finally {
       setToken(null);
       setResetKey((k) => k + 1);
@@ -65,40 +63,40 @@ export default function ContactForm() {
     >
       <input
         {...register("name")}
-        aria-label="Nom"
+        aria-label={t.form.name}
         aria-invalid={!!errors.name}
         aria-describedby="name-error"
-        placeholder="Nom"
+        placeholder={t.form.name}
         autoComplete="name"
         className="field"
       />
       <p id="name-error" className="field-error">
-        {errors.name?.message}
+        {errorText(errors.name?.message)}
       </p>
       <input
         {...register("email")}
         type="email"
-        aria-label="Email"
+        aria-label={t.form.email}
         aria-invalid={!!errors.email}
         aria-describedby="email-error"
-        placeholder="Email"
+        placeholder={t.form.email}
         autoComplete="email"
         className="field"
       />
       <p id="email-error" className="field-error">
-        {errors.email?.message}
+        {errorText(errors.email?.message)}
       </p>
       <textarea
         {...register("message")}
-        aria-label="Votre message"
+        aria-label={t.form.message}
         aria-invalid={!!errors.message}
         aria-describedby="message-error"
-        placeholder="Votre message…"
+        placeholder={t.form.messagePlaceholder}
         rows={3}
         className="field resize-none"
       />
       <p id="message-error" className="field-error">
-        {errors.message?.message}
+        {errorText(errors.message?.message)}
       </p>
 
       {/* pot de miel : invisible pour les humains, rempli par les robots */}
@@ -113,13 +111,14 @@ export default function ContactForm() {
         <Turnstile
           onToken={setToken}
           resetKey={resetKey}
-          onError={() => setStatus({ ok: false, text: CAPTCHA_DOWN })}
+          onError={() => setStatus({ ok: false, text: t.form.captchaDown })}
+          language={locale}
         />
       )}
 
       <button type="submit" disabled={!token || isSubmitting} className="glow-button justify-self-start disabled:opacity-50">
         <i aria-hidden />
-        <span>{isSubmitting ? "Envoi…" : "Envoyer"}</span>
+        <span>{isSubmitting ? t.form.sending : t.form.send}</span>
       </button>
       <p aria-live="polite" className={`text-sm ${status?.ok ? "text-acc" : "text-[#f7a1a1]"}`}>
         {status?.text}
