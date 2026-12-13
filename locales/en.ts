@@ -26,4 +26,69 @@ export const en = {
     scroll: "↓ scroll",
   },
   scene: { pinTitle: "I'm based here", pinPlace: "Ciboure · Basque Country" },
+  about: {
+    photoAlt: "Samy-Lee Levy, fullstack developer in the Basque Country",
+    photoNote: "that's me ↙",
+    title: "Who am I?",
+    paragraphs: [
+      [
+        "As a ",
+        { b: "fullstack" },
+        " developer, I work across the whole life of a piece of software: understanding the need, designing the architecture, building, shipping, then evolving it, always with the end user in mind. I hold two French professional qualifications, in ",
+        { b: "software development" },
+        " and ",
+        { b: "application design" },
+        ".",
+      ],
+      [
+        "What defines me is ",
+        { b: "versatility" },
+        ". Switching languages, frameworks or domains doesn't slow me down: tools come and go, fundamentals stay. The solution adapts to the need, not the other way around.",
+      ],
+      [
+        "Based in Ciboure, I work across the ",
+        { b: "Basque Country" },
+        ", from Hendaye to Bayonne via Saint-Jean-de-Luz, Biarritz and Anglet, or remotely. Available now for a ",
+        { b: "permanent position" },
+        ", and open to ",
+        { b: "freelance projects" },
+        " alongside.",
+      ],
+    ],
+    facets: [
+      { title: "The whole chain", text: "from gathering requirements to production" },
+      { title: "Every layer", text: "interface, API, data, infrastructure" },
+      { title: "Every field", text: "products, internal tools, automation, AI integration" },
+    ],
+  },
+  conviction: {
+    kicker: "My conviction",
+    titleLine1: "AI writes fast.",
+    titleLine2: "Software engineering writes right.",
+    lead: [
+      "AI assistants are part of my daily work. But getting the best out of them means knowing ",
+      { b: "what to ask" },
+      ", then ",
+      { b: "reading, judging and fixing" },
+      " what they produce. The faster code gets written, the more the fundamentals matter.",
+    ],
+    pillars: [
+      {
+        title: "Design",
+        text: "Architecture, data modeling, splitting into modules. Thinking the system through before writing the first line.",
+      },
+      {
+        title: "Verify",
+        text: "Tests, strict typing, code review. Every generated line is reviewed as if I had written it myself.",
+      },
+      {
+        title: "Master the fundamentals",
+        text: "Algorithms, databases, networks, systems. The basics that let you judge a solution, not just get one.",
+      },
+      {
+        title: "Start from the need",
+        text: "Understand what the user expects before choosing a solution. Technology is a means, not an end.",
+      },
+    ],
+  },
 } satisfies Messages;

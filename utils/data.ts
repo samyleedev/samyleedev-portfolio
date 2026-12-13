@@ -67,31 +67,6 @@ export const roles = [
   { holdMs: 1600, main: false },
 ];
 
-export const facets = [
-  { title: "Toute la chaîne", text: "du recueil du besoin à la mise en production" },
-  { title: "Tous les étages", text: "interface, API, données, infrastructure" },
-  { title: "Tous les terrains", text: "produits, outils internes, automatisation, intégration d'IA" },
-];
-
-export const pillars = [
-  {
-    title: "Concevoir",
-    text: "Architecture, modélisation des données, découpage en modules. Penser le système avant d'écrire la première ligne.",
-  },
-  {
-    title: "Vérifier",
-    text: "Tests, typage strict, revue de code. Chaque ligne générée est relue comme si je l'avais écrite moi-même.",
-  },
-  {
-    title: "Maîtriser les fondamentaux",
-    text: "Algorithmique, bases de données, réseaux, systèmes. Les bases qui permettent de juger une solution, pas seulement de l'obtenir.",
-  },
-  {
-    title: "Partir du besoin",
-    text: "Comprendre ce que l'utilisateur attend avant de choisir une solution. La technique est un moyen, pas une fin.",
-  },
-];
-
 // color : couleur de la marque au survol (blanc pour les marques sombres, illisibles sur fond noir)
 type Tech = { label: string; Icon: IconType; color: string };
 

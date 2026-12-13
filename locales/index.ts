@@ -7,3 +7,6 @@ export type Locale = (typeof locales)[number];
 export type Messages = typeof fr;
 
 export const messages: Record<Locale, Messages> = { fr, en, es };
+
+// texte avec des passages en gras, sans HTML : ["Développeur ", { b: "fullstack" }, ", j'interviens…"]
+export type Rich = (string | { b: string })[];
