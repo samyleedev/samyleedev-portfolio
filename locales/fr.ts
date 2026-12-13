@@ -1,4 +1,5 @@
 import type { ContactErrorKey } from "../lib/contactSchema";
+import { seoDescription, seoTitle } from "../lib/seo";
 
 // Textes du site en français : la référence. en.ts et es.ts doivent avoir exactement la même forme.
 export const fr = {
@@ -136,5 +137,12 @@ export const fr = {
       messageTooShort: "Votre message est un peu court (10 caractères minimum).",
       messageTooLong: "4000 caractères maximum.",
     } satisfies Record<ContactErrorKey, string>,
+  },
+  // /, la seule version référencée : titre et description restent ceux de lib/seo.ts
+  seo: {
+    title: seoTitle,
+    description: seoDescription,
+    ogImageAlt: "Samy-Lee, développeur fullstack au Pays basque, disponible en CDI et freelance",
+    ogLocale: "fr_FR",
   },
 };

@@ -133,4 +133,11 @@ export const en = {
       messageTooLong: "4000 characters maximum.",
     },
   },
+  seo: {
+    title: "Samy-Lee Levy · Fullstack developer, Basque Country",
+    description:
+      "Fullstack developer in the French Basque Country (Ciboure), available for a permanent position on site or remote, and for freelance projects. NestJS, Node.js, Python, FastAPI, PHP, SQL, PostgreSQL, TypeScript, React, Next.js.",
+    ogImageAlt: "Samy-Lee, fullstack developer in the Basque Country, open to full-time and freelance work",
+    ogLocale: "en_US",
+  },
 } satisfies Messages;

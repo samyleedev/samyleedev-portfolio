@@ -133,4 +133,11 @@ export const es = {
       messageTooLong: "4000 caracteres como máximo.",
     },
   },
+  seo: {
+    title: "Samy-Lee Levy · Desarrollador fullstack, País Vasco",
+    description:
+      "Desarrollador fullstack en el País Vasco francés (Ciboure), disponible para un contrato indefinido presencial o en remoto, y para proyectos freelance. NestJS, Node.js, Python, FastAPI, PHP, SQL, PostgreSQL, TypeScript, React, Next.js.",
+    ogImageAlt: "Samy-Lee, desarrollador fullstack en el País Vasco, disponible para contrato indefinido y freelance",
+    ogLocale: "es_ES",
+  },
 } satisfies Messages;
