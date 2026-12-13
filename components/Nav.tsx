@@ -1,11 +1,9 @@
-import Link from "next/link";
-import { useRouter } from "next/router";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { useScroll } from "../hooks/useScroll";
 import { useT } from "../hooks/useT";
-import { locales } from "../locales";
 import { navLinks, socials } from "../utils/data";
+import LanguageSelect from "./LanguageSelect";
 
 const PILL_AFTER = 40; // px de défilement avant que la barre devienne une pilule
 const SPY_LINE = 0.45; // une section devient active quand son haut passe à 45 % de l'écran
@@ -31,30 +29,6 @@ function SocialLinks({ className = "" }: { className?: string }) {
           </a>
         ) : null,
       )}
-    </div>
-  );
-}
-
-// FR · EN · ES : chaque langue a sa propre adresse (/, /en, /es)
-function LanguageSwitch({ className = "", onPick }: { className?: string; onPick?: () => void }) {
-  const t = useT();
-  const { locale } = useRouter();
-  return (
-    <div role="group" aria-label={t.nav.language} className={`flex text-xs font-medium ${className}`}>
-      {locales.map((code) => (
-        <Link
-          key={code}
-          href="/"
-          locale={code}
-          hrefLang={code}
-          lang={code}
-          aria-current={code === locale ? "page" : undefined}
-          onClick={onPick}
-          className={`rounded-full px-2 py-2 uppercase transition-colors hover:text-white ${code === locale ? "text-white" : "text-muted"}`}
-        >
-          {code}
-        </Link>
-      ))}
     </div>
   );
 }
@@ -126,7 +100,7 @@ export default function Nav() {
 
         <div className="flex items-center gap-1.5 max-[860px]:ml-auto">
           <SocialLinks className="max-[860px]:hidden" />
-          <LanguageSwitch className="max-[860px]:hidden" />
+          <LanguageSelect className="max-[860px]:hidden" />
           <a href="#contact" className="nav-cta max-[860px]:hidden">
             {t.nav.contactCta}<span aria-hidden>→</span>
           </a>
@@ -158,7 +132,7 @@ export default function Nav() {
         <div className="flex items-center justify-between text-[13px] text-white/50">
           <span>{t.nav.location}</span>
           <div className="flex items-center gap-1">
-            <LanguageSwitch onPick={() => setOpen(false)} />
+            <LanguageSelect up onPick={() => setOpen(false)} />
             <SocialLinks />
           </div>
         </div>
