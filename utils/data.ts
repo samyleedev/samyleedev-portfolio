@@ -50,19 +50,13 @@ export const projects: {
   },
 ];
 
-export const navLinks = [
-  { id: "whoami", label: "Qui suis-je" },
-  { id: "conviction", label: "Conviction" },
-  { id: "skills", label: "Compétences" },
-  { id: "projects", label: "Projets" },
-];
+// sections du menu ; libellés dans locales/ (nav.links)
+export const navLinks = [{ id: "whoami" }, { id: "conviction" }, { id: "skills" }, { id: "projects" }] as const;
 
 export const socials = {
   github: "https://github.com/samyleedev",
   linkedin: "https://www.linkedin.com/in/samyleedev/",
 };
-
-export const location = "Ciboure · Pays basque";
 
 // postes affichés par la machine à écrire de l'accueil ; holdMs : temps d'affichage
 export const roles = [

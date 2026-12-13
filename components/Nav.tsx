@@ -1,7 +1,11 @@
+import Link from "next/link";
+import { useRouter } from "next/router";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { useScroll } from "../hooks/useScroll";
-import { location, navLinks, socials } from "../utils/data";
+import { useT } from "../hooks/useT";
+import { locales } from "../locales";
+import { navLinks, socials } from "../utils/data";
 
 const PILL_AFTER = 40; // px de défilement avant que la barre devienne une pilule
 const SPY_LINE = 0.45; // une section devient active quand son haut passe à 45 % de l'écran
@@ -31,7 +35,31 @@ function SocialLinks({ className = "" }: { className?: string }) {
   );
 }
 
+// FR · EN · ES : chaque langue a sa propre adresse (/, /en, /es)
+function LanguageSwitch({ className = "" }: { className?: string }) {
+  const t = useT();
+  const { locale } = useRouter();
+  return (
+    <div role="group" aria-label={t.nav.language} className={`flex text-xs font-medium ${className}`}>
+      {locales.map((code) => (
+        <Link
+          key={code}
+          href="/"
+          locale={code}
+          hrefLang={code}
+          lang={code}
+          aria-current={code === locale ? "true" : undefined}
+          className={`rounded-full px-2 py-2 uppercase transition-colors hover:text-white ${code === locale ? "text-white" : "text-muted"}`}
+        >
+          {code}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 export default function Nav() {
+  const t = useT();
   const [pill, setPill] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -78,32 +106,33 @@ export default function Nav() {
   return (
     <nav className="pointer-events-none sticky top-0 z-50 px-5 py-3.5 text-sm" data-open={open}>
       <div className={`nav-bar ${pill ? "nav-pill" : ""}`}>
-        <a href="#top" aria-label="Retour en haut" className="shrink-0 text-base font-bold tracking-tight">
+        <a href="#top" aria-label={t.nav.backToTop} className="shrink-0 text-base font-bold tracking-tight">
           <span className="logo-caret">_</span>SamyLeeDev
         </a>
 
         <div ref={linksRef} className="relative ml-auto flex gap-0.5 rounded-full p-1 max-[860px]:hidden">
           <span ref={indicatorRef} className="nav-indicator" />
-          {navLinks.map(({ id, label }) => (
+          {navLinks.map(({ id }) => (
             <a
               key={id}
               href={`#${id}`}
               className={`relative rounded-full px-3.5 py-2 transition-colors hover:text-white ${active === id ? "text-white" : "text-muted"}`}
             >
-              {label}
+              {t.nav.links[id]}
             </a>
           ))}
         </div>
 
         <div className="flex items-center gap-1.5 max-[860px]:ml-auto">
           <SocialLinks className="max-[860px]:hidden" />
+          <LanguageSwitch className="max-[860px]:hidden" />
           <a href="#contact" className="nav-cta max-[860px]:hidden">
-            Me contacter<span aria-hidden>→</span>
+            {t.nav.contactCta}<span aria-hidden>→</span>
           </a>
           <button
             type="button"
             className="burger min-[861px]:hidden"
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
             aria-controls="menu"
             onClick={() => setOpen(!open)}
@@ -118,7 +147,7 @@ export default function Nav() {
 
       <div id="menu" className="menu-overlay" aria-hidden={!open}>
         <div className="flex flex-col gap-1.5">
-          {[...navLinks, { id: "contact", label: "Contact" }].map(({ id, label }, i) => (
+          {[...navLinks.map(({ id }) => ({ id, label: t.nav.links[id] })), { id: "contact", label: t.nav.contact }].map(({ id, label }, i) => (
             <a key={id} href={`#${id}`} className="menu-link" onClick={() => setOpen(false)}>
               <small>{String(i + 1).padStart(2, "0")}</small>
               {label}
@@ -126,8 +155,11 @@ export default function Nav() {
           ))}
         </div>
         <div className="flex items-center justify-between text-[13px] text-white/50">
-          <span>{location}</span>
-          <SocialLinks />
+          <span>{t.nav.location}</span>
+          <div className="flex items-center gap-1">
+            <LanguageSwitch />
+            <SocialLinks />
+          </div>
         </div>
       </div>
     </nav>

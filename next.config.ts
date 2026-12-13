@@ -21,6 +21,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // une adresse par langue : / (français), /en, /es ; pas de redirection selon le navigateur
+  i18n: { locales: ["fr", "en", "es"], defaultLocale: "fr", localeDetection: false },
   async headers() {
     return [
       {
