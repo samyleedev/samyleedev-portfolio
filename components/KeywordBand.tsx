@@ -1,13 +1,14 @@
 import { Fragment, useRef } from "react";
 import { useScroll } from "../hooks/useScroll";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
-import { keywordRows } from "../utils/data";
+import { useT } from "../hooks/useT";
 
 const EDGE = 80; // px de marge avant le premier mot et après le dernier
 
 // Deux lignes de mots-clés qui défilent en sens opposés pendant que le bandeau traverse l'écran.
 export default function KeywordBand() {
   const reduced = usePrefersReducedMotion();
+  const t = useT();
   const bandRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -26,8 +27,8 @@ export default function KeywordBand() {
   });
 
   return (
-    <div ref={bandRef} className="keyword-band" aria-label="Mes priorités">
-      {keywordRows.map((words, i) => (
+    <div ref={bandRef} className="keyword-band" aria-label={t.keywords.label}>
+      {t.keywords.rows.map((words, i) => (
         <div key={i} ref={(el) => void (rowRefs.current[i] = el)} className={i === 1 ? "outline" : ""}>
           {words.map((word, j) => (
             <Fragment key={word}>

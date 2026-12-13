@@ -91,4 +91,22 @@ export const en = {
       },
     ],
   },
+  skills: {
+    kicker: "Toolbox",
+    titleLine1: "A wide range of tools,",
+    titleLine2: "chosen for the need.",
+    categories: { front: "Front-end", back: "Back-end", data: "Data", tools: "Tools & AI" },
+  },
+  keywords: {
+    label: "My priorities",
+    rows: [
+      ["Architecture", "Needs", "Tests", "Experience", "Clean code", "Reliability", "Security", "Typing"],
+      ["Algorithms", "Simplicity", "Design patterns", "Code review", "Iteration", "CI/CD", "Performance"],
+    ],
+  },
+  projects: {
+    title: "My projects",
+    soonTitle: "Coming soon",
+    soonText: "I'm putting together a selection of projects. Check back soon!",
+  },
 } satisfies Messages;

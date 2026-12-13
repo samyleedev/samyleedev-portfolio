@@ -70,9 +70,10 @@ export const roles = [
 // color : couleur de la marque au survol (blanc pour les marques sombres, illisibles sur fond noir)
 type Tech = { label: string; Icon: IconType; color: string };
 
-export const techCategories: { name: string; items: Tech[] }[] = [
+// libellés des catégories dans locales/ (skills.categories)
+export const techCategories: { id: "front" | "back" | "data" | "tools"; items: Tech[] }[] = [
   {
-    name: "Front-end",
+    id: "front",
     items: [
       { label: "React", Icon: SiReact, color: "#61dafb" },
       { label: "Next.js", Icon: SiNextdotjs, color: "#fff" },
@@ -85,7 +86,7 @@ export const techCategories: { name: string; items: Tech[] }[] = [
     ],
   },
   {
-    name: "Back-end",
+    id: "back",
     items: [
       { label: "Node.js", Icon: SiNodedotjs, color: "#5fa04e" },
       { label: "NestJS", Icon: SiNestjs, color: "#e0234e" },
@@ -96,7 +97,7 @@ export const techCategories: { name: string; items: Tech[] }[] = [
     ],
   },
   {
-    name: "Données",
+    id: "data",
     items: [
       { label: "PostgreSQL", Icon: SiPostgresql, color: "#4169e1" },
       { label: "MySQL", Icon: SiMysql, color: "#4479a1" },
@@ -105,7 +106,7 @@ export const techCategories: { name: string; items: Tech[] }[] = [
     ],
   },
   {
-    name: "Outils & IA",
+    id: "tools",
     items: [
       { label: "Git", Icon: SiGit, color: "#f05032" },
       { label: "GitHub", Icon: SiGithub, color: "#fff" },
@@ -114,9 +115,4 @@ export const techCategories: { name: string; items: Tech[] }[] = [
       { label: "Claude Code", Icon: SiClaude, color: "#d97757" },
     ],
   },
-];
-
-export const keywordRows: [string[], string[]] = [
-  ["Architecture", "Besoin", "Tests", "Expérience", "Clean code", "Fiabilité", "Sécurité", "Typage"],
-  ["Algorithmique", "Simplicité", "Design patterns", "Revue de code", "Itération", "CI/CD", "Performance"],
 ];

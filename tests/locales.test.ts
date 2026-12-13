@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { messages } from "../locales";
-import { roles } from "../utils/data";
+import { roles, techCategories } from "../utils/data";
 
 type Tree = unknown;
 
@@ -40,6 +40,10 @@ describe("locales", () => {
 
   it("hero.roles matches data.roles length", () => {
     expect(messages.fr.hero.roles).toHaveLength(roles.length);
+  });
+
+  it("every tech category has a translated name", () => {
+    expect(Object.keys(messages.fr.skills.categories)).toEqual(techCategories.map(({ id }) => id));
   });
 
   it("no visible text contains Levy", () => {

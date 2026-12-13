@@ -91,4 +91,22 @@ export const es = {
       },
     ],
   },
+  skills: {
+    kicker: "Caja de herramientas",
+    titleLine1: "Herramientas variadas,",
+    titleLine2: "elegidas según la necesidad.",
+    categories: { front: "Front-end", back: "Back-end", data: "Datos", tools: "Herramientas e IA" },
+  },
+  keywords: {
+    label: "Mis prioridades",
+    rows: [
+      ["Arquitectura", "Necesidad", "Tests", "Experiencia", "Clean code", "Fiabilidad", "Seguridad", "Tipado"],
+      ["Algoritmia", "Simplicidad", "Patrones de diseño", "Revisión de código", "Iteración", "CI/CD", "Rendimiento"],
+    ],
+  },
+  projects: {
+    title: "Mis proyectos",
+    soonTitle: "Próximamente",
+    soonText: "Estoy preparando una selección de proyectos. ¡Vuelva pronto!",
+  },
 } satisfies Messages;

@@ -91,4 +91,23 @@ export const fr = {
       },
     ],
   },
+  skills: {
+    kicker: "Boîte à outils",
+    titleLine1: "Des outils variés,",
+    titleLine2: "choisis pour le besoin.",
+    // une par catégorie de utils/data.ts (techCategories), dans le même ordre
+    categories: { front: "Front-end", back: "Back-end", data: "Données", tools: "Outils & IA" },
+  },
+  keywords: {
+    label: "Mes priorités",
+    rows: [
+      ["Architecture", "Besoin", "Tests", "Expérience", "Clean code", "Fiabilité", "Sécurité", "Typage"],
+      ["Algorithmique", "Simplicité", "Design patterns", "Revue de code", "Itération", "CI/CD", "Performance"],
+    ] as [string[], string[]],
+  },
+  projects: {
+    title: "Mes projets",
+    soonTitle: "Bientôt ici",
+    soonText: "Je prépare une sélection de projets. Revenez bientôt !",
+  },
 };
