@@ -17,7 +17,7 @@ export const es = {
     greeting: "Encantado, soy Samy-Lee",
     srTitle: "Samy-Lee, desarrollador fullstack en el País Vasco",
     prefix: "Desarrollador",
-    roles: ["fullstack.", "front-end.", "back-end.", "asistido por IA."],
+    roles: ["fullstack.", "front-end.", "back-end.", "con IA."],
     spec: "mi especialidad ↖",
     intro:
       "Diseño aplicaciones sólidas, de la necesidad al despliegue. La IA acelera mi trabajo, la ingeniería de software lo hace fiable.",
@@ -34,7 +34,7 @@ export const es = {
       [
         "Desarrollador ",
         { b: "fullstack" },
-        ", intervengo en toda la vida de un software: entender la necesidad, diseñar la arquitectura, construir, entregar y hacerlo evolucionar, sin perder nunca de vista al usuario final. Tengo dos títulos profesionales franceses, en ",
+        ", participo en todo el ciclo de vida del software: entender la necesidad, diseñar la arquitectura, construir, entregar y hacerlo evolucionar, sin perder nunca de vista al usuario final. Tengo dos títulos profesionales franceses, en ",
         { b: "desarrollo" },
         " y en ",
         { b: "diseño de aplicaciones" },
@@ -58,7 +58,7 @@ export const es = {
     facets: [
       { title: "Toda la cadena", text: "de la recogida de requisitos a la puesta en producción" },
       { title: "Todas las capas", text: "interfaz, API, datos, infraestructura" },
-      { title: "Todos los terrenos", text: "productos, herramientas internas, automatización, integración de IA" },
+      { title: "Todos los ámbitos", text: "productos, herramientas internas, automatización, integración de IA" },
     ],
   },
   conviction: {

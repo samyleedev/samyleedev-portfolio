@@ -16,8 +16,8 @@ export const en = {
     noteRight: "↙ reliable, maintainable code",
     greeting: "Hi, I'm Samy-Lee",
     srTitle: "Samy-Lee, fullstack developer in the Basque Country",
-    prefix: "Developer",
-    roles: ["fullstack.", "front-end.", "back-end.", "AI-assisted."],
+    prefix: "I'm a",
+    roles: ["fullstack dev.", "front-end dev.", "back-end dev.", "AI-savvy dev."],
     spec: "my specialty ↖",
     intro:
       "I build solid applications, from requirements to deployment. AI speeds up my work, software engineering makes it reliable.",
@@ -64,7 +64,7 @@ export const en = {
   conviction: {
     kicker: "My conviction",
     titleLine1: "AI writes fast.",
-    titleLine2: "Software engineering writes right.",
+    titleLine2: "Software engineering gets it right.",
     lead: [
       "AI assistants are part of my daily work. But getting the best out of them means knowing ",
       { b: "what to ask" },
@@ -100,7 +100,7 @@ export const en = {
   keywords: {
     label: "My priorities",
     rows: [
-      ["Architecture", "Needs", "Tests", "Experience", "Clean code", "Reliability", "Security", "Typing"],
+      ["Architecture", "Needs", "Tests", "Experience", "Clean code", "Reliability", "Security", "Type safety"],
       ["Algorithms", "Simplicity", "Design patterns", "Code review", "Iteration", "CI/CD", "Performance"],
     ],
   },

@@ -36,7 +36,7 @@ function SocialLinks({ className = "" }: { className?: string }) {
 }
 
 // FR · EN · ES : chaque langue a sa propre adresse (/, /en, /es)
-function LanguageSwitch({ className = "" }: { className?: string }) {
+function LanguageSwitch({ className = "", onPick }: { className?: string; onPick?: () => void }) {
   const t = useT();
   const { locale } = useRouter();
   return (
@@ -48,7 +48,8 @@ function LanguageSwitch({ className = "" }: { className?: string }) {
           locale={code}
           hrefLang={code}
           lang={code}
-          aria-current={code === locale ? "true" : undefined}
+          aria-current={code === locale ? "page" : undefined}
+          onClick={onPick}
           className={`rounded-full px-2 py-2 uppercase transition-colors hover:text-white ${code === locale ? "text-white" : "text-muted"}`}
         >
           {code}
@@ -157,7 +158,7 @@ export default function Nav() {
         <div className="flex items-center justify-between text-[13px] text-white/50">
           <span>{t.nav.location}</span>
           <div className="flex items-center gap-1">
-            <LanguageSwitch />
+            <LanguageSwitch onPick={() => setOpen(false)} />
             <SocialLinks />
           </div>
         </div>
