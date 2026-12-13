@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { messages } from "../locales";
+import { roles } from "../utils/data";
 
 type Tree = unknown;
 
@@ -35,6 +36,10 @@ describe("locales", () => {
   it("arrays have the same length in every locale", () => {
     expect(arrayLengths(messages.en)).toEqual(arrayLengths(messages.fr));
     expect(arrayLengths(messages.es)).toEqual(arrayLengths(messages.fr));
+  });
+
+  it("hero.roles matches data.roles length", () => {
+    expect(messages.fr.hero.roles).toHaveLength(roles.length);
   });
 
   it("no visible text contains Levy", () => {

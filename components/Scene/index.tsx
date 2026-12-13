@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { useT } from "../../hooks/useT";
 
 const SMOOTHING = 0.08; // le décor rattrape le défilement en douceur
 
@@ -11,6 +12,7 @@ const scrollProgress = () => {
 // Décor en particules, fixe derrière toute la page. Sans WebGL, seul le dégradé reste.
 export default function Scene() {
   const reduced = usePrefersReducedMotion();
+  const t = useT();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
@@ -80,8 +82,8 @@ export default function Scene() {
         <span className="pin-line" />
         <i />
         <p>
-          <b>Je suis basé ici</b>
-          <small>Ciboure · Pays basque</small>
+          <b>{t.scene.pinTitle}</b>
+          <small>{t.scene.pinPlace}</small>
         </p>
       </div>
     </div>

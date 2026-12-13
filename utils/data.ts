@@ -59,11 +59,12 @@ export const socials = {
 };
 
 // postes affichés par la machine à écrire de l'accueil ; holdMs : temps d'affichage
+// (intitulés dans locales/, hero.roles, dans le même ordre)
 export const roles = [
-  { title: "fullstack.", holdMs: 4800, main: true },
-  { title: "front-end.", holdMs: 1600, main: false },
-  { title: "back-end.", holdMs: 1600, main: false },
-  { title: "assisté IA.", holdMs: 1600, main: false },
+  { holdMs: 4800, main: true },
+  { holdMs: 1600, main: false },
+  { holdMs: 1600, main: false },
+  { holdMs: 1600, main: false },
 ];
 
 export const facets = [

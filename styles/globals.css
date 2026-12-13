@@ -303,7 +303,7 @@
   }
 
   .title-spec::before {
-    content: "ma spécialité ↖";
+    content: attr(data-note); /* texte dans locales/ (hero.spec) */
   }
 
   .title-spec.on {
